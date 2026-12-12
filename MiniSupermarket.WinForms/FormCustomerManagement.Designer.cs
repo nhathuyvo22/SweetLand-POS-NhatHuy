@@ -129,6 +129,7 @@
             btnUpdate.TabIndex = 10;
             btnUpdate.Text = "Cập Nhật";
             btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click_1;
             // 
             // btnDelete
             // 

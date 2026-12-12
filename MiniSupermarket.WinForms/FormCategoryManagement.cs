@@ -219,6 +219,11 @@ namespace MiniSupermarket.WinForms
             frmCustomer.ShowDialog();
             this.Show();
         }
+
+        private void btnDelete_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 
     // Lớp DTO trung gian tại Client hứng dữ liệu JSON trả về từ Server
