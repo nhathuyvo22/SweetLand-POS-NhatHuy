@@ -1,6 +1,8 @@
 ﻿
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
 
 namespace MiniSupermarket.API.Controllers
@@ -10,135 +12,74 @@ namespace MiniSupermarket.API.Controllers
     [Authorize(Roles = "Admin,Cashier")]
     public class CustomersController : ControllerBase
     {
-        // Danh sách khách hàng mẫu
-        private static List<Customer> _customers = new List<Customer>
-        {
-            new Customer
-            {
-                CustomerId = 1,
-                CustomerName = "Nguyễn Văn A",
-                PhoneNumber = "0901122334",
-                Address = "Quận 1, TP. HCM",
-                RewardPoints = 150,
-                MembershipRank = "Vàng"
-            },
-            new Customer
-            {
-                CustomerId = 2,
-                CustomerName = "Trần Thị B",
-                PhoneNumber = "0918877665",
-                Address = "Quận 3, TP. HCM",
-                RewardPoints = 50,
-                MembershipRank = "Bạc"
-            },
-            new Customer
-            {
-                CustomerId = 3,
-                CustomerName = "Lê Văn C",
-                PhoneNumber = "0983344556",
-                Address = "Quận Gò Vấp, TP. HCM",
-                RewardPoints = 10,
-                MembershipRank = "Chuẩn"
-            },
-            new Customer
-            {
-                CustomerId = 4,
-                CustomerName = "Phạm Hồng Nhung",
-                PhoneNumber = "0988456789",
-                Address = "Quận Bình Thạnh, TP. HCM",
-                RewardPoints = 520,
-                MembershipRank = "Bạch Kim"
-            },
-            new Customer
-            {
-                CustomerId = 5,
-                CustomerName = "Võ Thành Nam",
-                PhoneNumber = "0909567890",
-                Address = "Quận Phú Nhuận, TP. HCM",
-                RewardPoints = 80,
-                MembershipRank = "Bạc"
-            }
-        };
+        private readonly SupermarketDbContext _context;
 
-        // GET: api/customers
-        // Lấy danh sách tất cả khách hàng
-        [HttpGet]
-        public IActionResult GetAll()
+        public CustomersController(SupermarketDbContext context)
         {
-            return Ok(_customers);
+            _context = context;
         }
 
-
-        // GET: api/customers/{id}
-        // Lấy thông tin khách hàng theo mã
-        [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        // GET: api/customers
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
         {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
+            var customers = await _context.Customers
+                .AsNoTracking()
+                .ToListAsync();
+
+            return Ok(customers);
+        }
+
+        // GET: api/customers/1
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var customer = await _context.Customers.FindAsync(id);
 
             if (customer == null)
-            {
-                return NotFound(new
-                {
-                    message = "Không tìm thấy khách hàng!"
-                });
-            }
+                return NotFound(new { message = "Không tìm thấy khách hàng!" });
 
             return Ok(customer);
         }
 
-
         // GET: api/customers/search?keyword=...
-        // Tìm kiếm khách hàng theo tên hoặc số điện thoại
         [HttpGet("search")]
-        public IActionResult Search(string keyword)
+        public async Task<IActionResult> Search(string keyword)
         {
             if (string.IsNullOrWhiteSpace(keyword))
-            {
                 return BadRequest(new
                 {
                     message = "Vui lòng nhập tên hoặc số điện thoại cần tìm!"
                 });
-            }
 
-            var result = _customers.Where(c =>
-                c.CustomerName.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                c.PhoneNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase)
-            ).ToList();
+            var result = await _context.Customers
+                .AsNoTracking()
+                .Where(c => c.CustomerName.Contains(keyword) ||
+                            c.PhoneNumber.Contains(keyword))
+                .ToListAsync();
 
             return Ok(result);
         }
 
-
         // POST: api/customers
-        // Thêm khách hàng mới
         [HttpPost]
-        public IActionResult Create(Customer customer)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Create(Customer customer)
         {
-            if (string.IsNullOrWhiteSpace(customer.CustomerName) ||
-                string.IsNullOrWhiteSpace(customer.PhoneNumber))
-            {
-                return BadRequest(new
-                {
-                    message = "Tên khách hàng và số điện thoại không được để trống!"
-                });
-            }
-
             // Kiểm tra số điện thoại đã tồn tại
-            if (_customers.Any(c => c.PhoneNumber == customer.PhoneNumber))
-            {
+            bool phoneExists = await _context.Customers
+                .AnyAsync(c => c.PhoneNumber == customer.PhoneNumber);
+
+            if (phoneExists)
                 return Conflict(new
                 {
                     message = "Số điện thoại này đã tồn tại trong hệ thống!"
                 });
-            }
 
-            // Tự động tăng mã khách hàng
-            customer.CustomerId = _customers.Count > 0
-                ? _customers.Max(c => c.CustomerId) + 1
-                : 1;
+            customer.CustomerId = 0;
 
-            _customers.Add(customer);
+            _context.Customers.Add(customer);
+            await _context.SaveChangesAsync();
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -147,21 +88,29 @@ namespace MiniSupermarket.API.Controllers
             );
         }
 
-
-        // PUT: api/customers/{id}
-        // Cập nhật thông tin khách hàng
-        [HttpPut("{id}")]
-        public IActionResult Update(int id, Customer updatedCustomer)
+        // PUT: api/customers/1
+        [HttpPut("{id:int}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Update(int id, Customer updatedCustomer)
         {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
+            var customer = await _context.Customers.FindAsync(id);
 
             if (customer == null)
-            {
                 return NotFound(new
                 {
                     message = "Không tìm thấy khách hàng cần sửa!"
                 });
-            }
+
+            // Kiểm tra số điện thoại trùng với khách hàng khác
+            bool phoneExists = await _context.Customers
+                .AnyAsync(c => c.PhoneNumber == updatedCustomer.PhoneNumber
+                            && c.CustomerId != id);
+
+            if (phoneExists)
+                return Conflict(new
+                {
+                    message = "Số điện thoại này đã tồn tại trong hệ thống!"
+                });
 
             customer.CustomerName = updatedCustomer.CustomerName;
             customer.PhoneNumber = updatedCustomer.PhoneNumber;
@@ -169,30 +118,28 @@ namespace MiniSupermarket.API.Controllers
             customer.RewardPoints = updatedCustomer.RewardPoints;
             customer.MembershipRank = updatedCustomer.MembershipRank;
 
+            await _context.SaveChangesAsync();
+
             return NoContent();
         }
 
-
-        // DELETE: api/customers/{id}
-        // Xóa khách hàng theo mã
-        [HttpDelete("{id}")]
+        // DELETE: api/customers/1
+        [HttpDelete("{id:int}")]
         [Authorize(Roles = "Admin")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
+            var customer = await _context.Customers.FindAsync(id);
 
             if (customer == null)
-            {
                 return NotFound(new
                 {
                     message = "Không tìm thấy khách hàng cần xóa!"
                 });
-            }
 
-            _customers.Remove(customer);
+            _context.Customers.Remove(customer);
+            await _context.SaveChangesAsync();
 
             return NoContent();
         }
-
     }
 }

@@ -1,65 +1,114 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using MiniSupermarket.API.Data;
+using MiniSupermarket.API.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
 namespace MiniSupermarket.API.Controllers
 {
-    [Route("api/[controller]")] // Định tuyến cơ sở: /api/auth
+    [Route("api/[controller]")]
     [ApiController]
     public class AuthController : ControllerBase
     {
         private readonly IConfiguration _configuration;
+        private readonly SupermarketDbContext _context;
+        private readonly PasswordHasher<User> _passwordHasher;
 
-        public AuthController(IConfiguration configuration)
+        public AuthController(
+            IConfiguration configuration,
+            SupermarketDbContext context)
         {
             _configuration = configuration;
+            _context = context;
+            _passwordHasher = new PasswordHasher<User>();
         }
 
-        // Endpoint Đăng nhập: POST /api/auth/login
+        // POST: api/auth/login
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequestDto request)
+        public async Task<IActionResult> Login(
+            [FromBody] LoginRequestDto request)
         {
-            // Kiểm tra tài khoản mẫu (Trong thực tế sẽ truy vấn qua EF Core / SQL Server)
-            if (request.Username == "admin" && request.Password == "123456")
+            // Tìm tài khoản trong Database
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Username == request.Username);
+
+            // Kiểm tra tài khoản tồn tại và đang hoạt động
+            if (user == null || !user.IsActive)
             {
-                var token = GenerateJwtToken(request.Username, "Admin");
-                return Ok(new { success = true, token = token, role = "Admin" });
-            }
-            else if (request.Username == "cashier" && request.Password == "123456")
-            {
-                var token = GenerateJwtToken(request.Username, "Cashier");
-                return Ok(new { success = true, token = token, role = "Cashier" });
+                return Unauthorized(new
+                {
+                    success = false,
+                    message = "Sai tài khoản hoặc mật khẩu!"
+                });
             }
 
-            // Trả về mã 401 nếu sai thông tin đăng nhập
-            return Unauthorized(new { success = false, message = "Sai tài khoản hoặc mật khẩu!" });
+            // Kiểm tra mật khẩu bằng Password Hash
+            var result = _passwordHasher.VerifyHashedPassword(
+                user,
+                user.PasswordHash,
+                request.Password
+            );
+
+            if (result == PasswordVerificationResult.Failed)
+            {
+                return Unauthorized(new
+                {
+                    success = false,
+                    message = "Sai tài khoản hoặc mật khẩu!"
+                });
+            }
+
+            // Tạo JWT Token theo vai trò của tài khoản
+            var token = GenerateJwtToken(user.Username, user.Role);
+
+            return Ok(new
+            {
+                success = true,
+                token = token,
+                username = user.Username,
+                fullName = user.FullName,
+                role = user.Role
+            });
         }
 
-        // Hàm phụ trợ: Sinh chuỗi JWT Token có chữ ký bảo mật HS256
+        // Tạo JWT Token sử dụng HS256
         private string GenerateJwtToken(string username, string role)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-            // Lấy khóa bí mật từ appsettings.json (hoặc dùng khóa mặc định nếu chưa cấu hình)
-            var key = Encoding.ASCII.GetBytes(_configuration["JwtSettings:Secret"] ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!");
+
+            var secret = _configuration["JwtSettings:Secret"]
+                ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!";
+
+            var key = Encoding.ASCII.GetBytes(secret);
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(new[] {
+                Subject = new ClaimsIdentity(new[]
+                {
                     new Claim(ClaimTypes.Name, username),
                     new Claim(ClaimTypes.Role, role)
                 }),
-                Expires = DateTime.UtcNow.AddHours(2), // Thời hạn sống của token là 2 tiếng
-                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+
+                Expires = DateTime.UtcNow.AddHours(2),
+
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(key),
+                    SecurityAlgorithms.HmacSha256Signature
+                )
             };
 
             var token = tokenHandler.CreateToken(tokenDescriptor);
+
             return tokenHandler.WriteToken(token);
         }
     }
 
-    // Lớp DTO hứng dữ liệu đăng nhập từ Client gửi lên
+    // DTO nhận thông tin đăng nhập
     public class LoginRequestDto
     {
         public string Username { get; set; } = string.Empty;

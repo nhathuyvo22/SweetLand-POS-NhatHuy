@@ -1,28 +1,52 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using Microsoft.OpenApi.Models;
+using MiniSupermarket.API.Data;
+using MiniSupermarket.API.Data.Seeders;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Cấu hình dịch vụ xác thực JWT Bearer
-var jwtSecret = builder.Configuration["JwtSettings:Secret"] ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!";
-builder.Services.AddAuthentication(options => {
-    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+// 1. Kết nối MySQL
+var connectionString = builder.Configuration
+    .GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<SupermarketDbContext>(options =>
+    options.UseMySql(
+        connectionString,
+        ServerVersion.AutoDetect(connectionString))
+);
+
+// 2. Cấu hình JWT
+var jwtSecret = builder.Configuration["JwtSettings:Secret"]
+    ?? "SupermarketSecretKeyDoAnMonHoc2026SecureString!!";
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme =
+        JwtBearerDefaults.AuthenticationScheme;
+
+    options.DefaultChallengeScheme =
+        JwtBearerDefaults.AuthenticationScheme;
 })
-.AddJwtBearer(options => {
+.AddJwtBearer(options =>
+{
     options.TokenValidationParameters = new TokenValidationParameters
     {
         ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(jwtSecret)),
+        IssuerSigningKey = new SymmetricSecurityKey(
+            Encoding.ASCII.GetBytes(jwtSecret)),
         ValidateIssuer = false,
         ValidateAudience = false
     };
 });
 
+// 3. Đăng ký Controller và Swagger
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+
 builder.Services.AddSwaggerGen(c =>
 {
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -33,6 +57,7 @@ builder.Services.AddSwaggerGen(c =>
         Type = SecuritySchemeType.ApiKey,
         Scheme = "Bearer"
     });
+
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
         {
@@ -48,8 +73,28 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
+
 var app = builder.Build();
 
+// 4. Tự động cập nhật Database và chạy Seeder
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<SupermarketDbContext>();
+
+    // Áp dụng các Migration trước khi tạo dữ liệu mẫu
+    await context.Database.MigrateAsync();
+
+    // Chạy Seeder theo thứ tự quan hệ khóa ngoại
+    await UserSeeder.SeedAsync(context);
+    await CategorySeeder.SeedAsync(context);
+    await ProductSeeder.SeedAsync(context);
+    await CustomerSeeder.SeedAsync(context);
+    await OrderSeeder.SeedAsync(context);
+    await OrderDetailSeeder.SeedAsync(context);
+}
+
+// 5. Cấu hình HTTP Pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -58,9 +103,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// Bắt buộc gọi UseAuthentication() TRƯỚC UseAuthorization()
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
 app.Run();
