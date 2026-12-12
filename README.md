@@ -30,7 +30,7 @@ Dự án được tổ chức theo mô hình phân tầng chuẩn mực gồm 2 
 
 ## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
 ```text
-Mini-SuperMarket-hotensinhvien/
+Mini-SuperMarket-nguyenvonhathuy/
 │
 ├── MiniSupermarket.API/                # Dự án Backend Web API
 │   ├── Models/
@@ -43,7 +43,8 @@ Mini-SuperMarket-hotensinhvien/
 │
 ├── MiniSupermarket.WinForms/           # Dự án Frontend Windows Forms
 │   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search)
-│   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
+│   ├── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
+│   └── FormLogin.cs                    # Giao diện Đăng nhập hệ thống
 │
 └── README.md                           # Tài liệu mô tả dự án
 🚀 4. Hướng dẫn Chạy và Kiểm thử Dự án
@@ -55,7 +56,7 @@ Thiết lập cột Action cho cả 2 project thành Start:
 MiniSupermarket.API  Start
 MiniSupermarket.WinForms  Start
 Nhấn Apply  OK, sau đó nhấn F5 để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms.
-Lưu ý: Đảm bảo số cổng (Port) trong BaseAddress (ví dụ: https://localhost:7123/api/) tại FormCategoryManagement.cs và FormCustomerManagement.cs trùng khớp với cổng HTTPS đang chạy của MiniSupermarket.API.
+Lưu ý: Đảm bảo số cổng (Port) trong BaseAddress (ví dụ: https://localhost:7122/api/) tại FormCategoryManagement.cs và FormCustomerManagement.cs trùng khớp với cổng HTTPS đang chạy của MiniSupermarket.API.
 👨‍💻 5. Tác giả
 Họ tên sinh viên: [Nguyễn Võ Nhật Huy]
 Mã sinh viên: [2124110215]
