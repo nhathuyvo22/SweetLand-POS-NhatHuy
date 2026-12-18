@@ -1,82 +1,119 @@
 # 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
 
-
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)  
-> **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD) | Buổi 2 – Bảo mật & Phân quyền JWT
-
+> **Bài thực hành:**
+> - **Buổi 1:** Xây dựng RESTful Web API & Kết nối WinForms Client (CRUD)
+> - **Buổi 2:** Bảo mật & Phân quyền JWT
+> - **Buổi 3:** Tích hợp CSDL quan hệ (MySQL) và Entity Framework Core Code-First, Migrations & phân hệ Customers
 
 ---
-
 
 ## 🏗️ 1. Mô hình Kiến trúc Hệ thống (Client - Server)
-Dự án được tổ chức theo mô hình phân tầng chuẩn mực gồm 2 project độc lập trong cùng một Solution:
-* **`MiniSupermarket.API` (Backend):** Dự án ASP.NET Core Web API (.NET 8.0) chịu trách nhiệm quản lý dữ liệu, xử lý nghiệp vụ và cung cấp các RESTful API chuẩn hóa (GET, POST, PUT, DELETE, Search).
-* **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (.NET 8.0) đóng vai trò giao diện quản lý tại quầy, sử dụng `HttpClient` và `System.Net.Http.Json` để giao tiếp với Web API và hiển thị dữ liệu trực quan lên `DataGridView`.
-
+Dự án được tổ chức theo mô hình phân tầng gồm 2 project độc lập trong cùng một Solution:
+* **`MiniSupermarket.API` (Backend):** Dự án ASP.NET Core Web API (.NET 9.0) kết nối cơ sở dữ liệu MySQL (`NhatHuy_SweetLand_POS`) thông qua Entity Framework Core Code-First (`Pomelo.EntityFrameworkCore.MySql`), xử lý nghiệp vụ, xác thực JWT và cung cấp các RESTful API bất đồng bộ (`async/await`, LINQ).
+* **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (.NET 9.0) đóng vai trò giao diện quản lý tại quầy, sử dụng `HttpClient` và `System.Net.Http.Json` kèm JWT Bearer Token để giao tiếp với Web API và hiển thị dữ liệu lên `DataGridView`.
 
 ---
 
-
 ## 🛠️ 2. Công nghệ & Công cụ Sử dụng
-* **Ngôn ngữ lập trình:** C# (.NET 8.0)
-* **Backend:** ASP.NET Core Web API, Controllers, In-Memory Data, LINQ
-* **Frontend:** Windows Forms App (.NET 8.0), `System.Net.Http.Json`
+* **Ngôn ngữ lập trình:** C# (.NET 9.0)
+* **Backend:** ASP.NET Core Web API, Entity Framework Core 9.0 (Code-First, Migrations, `HasData`, LINQ `async/await`), `PasswordHasher<User>`, JWT Bearer (HS256)
+* **Cơ sở dữ liệu:** MySQL (XAMPP) qua `Pomelo.EntityFrameworkCore.MySql`
+* **Frontend:** Windows Forms App (.NET 9.0), `System.Net.Http.Json`
 * **Kiểm thử API:** Swagger UI (`Swashbuckle.AspNetCore`)
 * **Môi trường phát triển:** Visual Studio 2022 / 2026
 
-
 ---
-
 
 ## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
 ```text
-Mini-SuperMarket-nguyenvonhathuy/
+Mini-SuperMarket-nguyenvonhathuy-2124110215/
 │
 ├── MiniSupermarket.API/                # Dự án Backend Web API
-│   ├── Models/
-│   │   ├── Category.cs                 # Thực thể Nhóm hàng hóa
-│   │   └── Customer.cs                 # Thực thể Khách hàng thân thiết
 │   ├── Controllers/
-│   │   ├── CategoriesController.cs     # API CRUD & Tìm kiếm Nhóm hàng
-│   │   └── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT
-│   └── Program.cs                      # Cấu hình dịch vụ & Swagger UI
+│   │   ├── AuthController.cs           # API đăng nhập & cấp phát JWT Token
+│   │   ├── CategoriesController.cs     # API CRUD & Tìm kiếm Nhóm hàng (EF Core)
+│   │   └── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT (EF Core)
+│   ├── Data/
+│   │   └── SupermarketDbContext.cs     # DbContext quản lý 6 bảng & HasData (90 bản ghi mẫu)
+│   ├── Migrations/                     # Lịch sử EF Core Migrations (Initial -> SyncSeedData)
+│   ├── Models/
+│   │   ├── Category.cs                 # Thực thể Nhóm hàng hóa (1-N với Product)
+│   │   ├── Customer.cs                 # Thực thể Khách hàng thân thiết
+│   │   ├── Order.cs                    # Thực thể Hóa đơn
+│   │   ├── OrderDetail.cs              # Thực thể Chi tiết hóa đơn
+│   │   ├── Product.cs                  # Thực thể Sản phẩm
+│   │   └── User.cs                     # Thực thể Tài khoản nhân viên
+│   ├── appsettings.json                # Cấu hình DefaultConnection (MySQL) & JwtSettings
+│   └── Program.cs                      # Đăng ký DbContext, JWT, Swagger & MigrateAsync()
 │
 ├── MiniSupermarket.WinForms/           # Dự án Frontend Windows Forms
 │   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search)
 │   ├── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
-│   └── FormLogin.cs                    # Giao diện Đăng nhập hệ thống
+│   ├── FormLogin.cs                    # Giao diện Đăng nhập hệ thống
+│   └── SessionManager.cs               # Lưu trữ JwtToken & CurrentRole dùng chung
 │
 └── README.md                           # Tài liệu mô tả dự án
-🚀 4. Hướng dẫn Chạy và Kiểm thử Dự án
-Cách chạy đồng thời cả 2 Project trên Visual Studio
-Mở tệp .sln bằng Visual Studio.
-Nhấp chuột phải vào tên Solution (trên cùng)  chọn Properties.
-Chọn mục Startup Project  tích chọn Multiple startup projects.
-Thiết lập cột Action cho cả 2 project thành Start:
-MiniSupermarket.API  Start
-MiniSupermarket.WinForms  Start
-Nhấn Apply  OK, sau đó nhấn F5 để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms.
-Lưu ý: Đảm bảo số cổng (Port) trong BaseAddress (ví dụ: https://localhost:7122/api/) tại FormCategoryManagement.cs và FormCustomerManagement.cs trùng khớp với cổng HTTPS đang chạy của MiniSupermarket.API.
-👨‍💻 5. Tác giả
-Họ tên sinh viên: [Nguyễn Võ Nhật Huy]
-Mã sinh viên: [2124110215]
-Lớp học phần: [CCQ2411G]
+```
 
+---
+
+## 🚀 4. Hướng dẫn Chạy và Kiểm thử Dự án
+### Cách chạy đồng thời cả 2 Project trên Visual Studio
+1. Bật **MySQL** trong **XAMPP Control Panel** (port `3306`, database `NhatHuy_SweetLand_POS`).
+2. Mở tệp `.sln` bằng Visual Studio.
+3. Nhấp chuột phải vào tên Solution (trên cùng) → chọn **Properties**.
+4. Chọn mục **Startup Project** → tích chọn **Multiple startup projects**.
+5. Thiết lập cột Action cho cả 2 project thành **Start**:
+   - `MiniSupermarket.API` → `Start`
+   - `MiniSupermarket.WinForms` → `Start`
+6. Nhấn **Apply** → **OK**, sau đó nhấn **F5** để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms.
+
+*Lưu ý:* Đảm bảo cổng trong `BaseAddress` (`https://localhost:7122/api/`) ở các Form WinForms trùng khớp với cổng HTTPS đang chạy của `MiniSupermarket.API` trong `launchSettings.json`.
+
+---
+
+## 👨‍💻 5. Tác giả
+* **Họ tên sinh viên:** Nguyễn Võ Nhật Huy
+* **Mã sinh viên:** 2124110215
+* **Lớp học phần:** CCQ2411G
 
 ---
 
 ## 🔐 Buổi 2: Bảo mật JWT, Phân quyền & Validation
 
 ### 1. Backend (`MiniSupermarket.API`)
-- **Xác thực JWT (`AuthController`):** Cung cấp endpoint `POST /api/auth/login` cấp phát JWT Token (HS256) với 2 tài khoản mẫu:
-  - `admin` / `123456` (Quyền `Admin`)
-  - `cashier` / `123456` (Quyền `Cashier`)
+- **Xác thực JWT (`AuthController`):** Endpoint `POST /api/auth/login` kiểm tra tài khoản trong bảng `Users` bằng `PasswordHasher<User>` và cấp phát JWT Token (HS256, thời hạn 2 giờ). Một số tài khoản mẫu trong `HasData`:
+  - `admin` / `SweetLand@123` (Quyền `Admin`)
+  - `cashier01` / `SweetLand@123` (Quyền `Cashier`)
+  - `warehouse01` / `SweetLand@123` (Quyền `Warehouse`)
 - **Bảo vệ & Phân quyền API (`[Authorize]`):**
-  - `CategoriesController`: Yêu cầu đăng nhập, phân quyền riêng `admin-dashboard` (`Admin`) và `staff-pos` (`Admin, Cashier`).
-  - `CustomersController`: Cho phép `Admin, Cashier` xem/thêm/sửa/tìm kiếm; chỉ `Admin` được phép xóa (`DELETE`).
-- **Validation (Data Annotations):** Ràng buộc dữ liệu đầu vào cho `Customer` (`[Required]`, `[StringLength]`, `[RegularExpression]`, `[Range]`).
+  - `CategoriesController`: Yêu cầu đăng nhập; `POST`/`PUT`/`DELETE` và `admin-dashboard` chỉ dành cho `Admin`; `staff-pos` cho `Admin, Cashier`.
+  - `CustomersController`: Cho phép `Admin, Cashier` xem/tìm kiếm (`GET`, `search`); chỉ `Admin` được phép thêm/sửa/xóa (`POST`, `PUT`, `DELETE`).
+- **Validation (Data Annotations):** Ràng buộc dữ liệu đầu vào cho `Customer`, `Category`, `Product`, `User`, `Order`, `OrderDetail`.
 
 ### 2. WinForms Client (`MiniSupermarket.WinForms`)
 - **`FormLogin`:** Màn hình đăng nhập hệ thống, gọi API `/api/auth/login` để lấy JWT Token.
 - **`SessionManager`:** Lưu trữ `JwtToken` và `CurrentRole` dùng chung cho toàn ứng dụng.
-- **Đính kèm Bearer Token & Phân quyền giao diện:** Cập nhật `FormCategoryManagement` và `FormCustomerManagement` gửi kèm `Authorization: Bearer <token>` khi gọi API; tự động khóa nút Xóa trên `FormCustomerManagement` khi đăng nhập bằng quyền `Cashier`.
+- **Đính kèm Bearer Token & Phân quyền giao diện:** `FormCategoryManagement` và `FormCustomerManagement` gửi kèm `Authorization: Bearer <token>` khi gọi API; tự động khóa nút Thêm/Sửa/Xóa khi đăng nhập không phải quyền `Admin`.
+
+---
+
+## 🗄️ Buổi 3: Entity Framework Core Code-First, Migrations & Phân hệ Customers
+
+### 1. Cơ sở dữ liệu & Entity Framework Core (`MiniSupermarket.API`)
+- **Kết nối MySQL:** Cấu hình `DefaultConnection` trong `appsettings.json` và đăng ký `AddDbContext<SupermarketDbContext>` với `UseMySql(...)` trong `Program.cs`.
+- **DbContext & Data Seeding (`SupermarketDbContext.cs`):**
+  - Quản lý 6 bảng cốt lõi: `Users`, `Categories`, `Products`, `Customers`, `Orders`, `OrderDetails` kèm đầy đủ ràng buộc khóa chính, khóa ngoại và chỉ mục duy nhất (`Username`, `CategoryName`, `Barcode`, `PhoneNumber`, `OrderCode`).
+  - Khai báo toàn bộ dữ liệu mẫu (15 bản ghi/bảng, tổng 90 bản ghi) trực tiếp trong `OnModelCreating` thông qua `HasData()`.
+- **EF Core Migrations:**
+  1. `20261212065437_InitialCreateDatabase`
+  2. `20261212070538_UpdateSweetLandCategories`
+  3. `20261212074808_AddCustomersTable`
+  4. `20261212085050_AddRemainingTablesAndUpdateProducts`
+  5. `20261218154925_SyncSeedData`
+- **Tự động cập nhật DB khi khởi động:** `Program.cs` gọi `await context.Database.MigrateAsync();` để đảm bảo CSDL luôn đồng bộ.
+
+### 2. Backend & WinForms Client
+- **`CategoriesController` & `CustomersController`:** Truy vấn bất đồng bộ (`async/await`) trực tiếp với MySQL qua `SupermarketDbContext` (`AsNoTracking()`, `ToListAsync()`, `FindAsync()`, `SaveChangesAsync()`, `AnyAsync()`).
+- **`FormCategoryManagement` & `FormCustomerManagement`:** Dữ liệu thêm/sửa/xóa trên WinForms được lưu bền vững vào MySQL và giữ nguyên sau khi tắt mở lại ứng dụng.

@@ -1,5 +1,6 @@
 ﻿using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Windows.Forms;
 
 namespace MiniSupermarket.WinForms
@@ -166,7 +167,8 @@ namespace MiniSupermarket.WinForms
                 }
                 else
                 {
-                    MessageBox.Show("Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    string errorMessage = await GetErrorMessageAsync(response, "Xóa thất bại!");
+                    MessageBox.Show(errorMessage, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
         }
@@ -191,6 +193,31 @@ namespace MiniSupermarket.WinForms
             {
                 MessageBox.Show("Không tìm thấy kết quả phù hợp!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        // Hàm phụ trợ: Đọc thông báo lỗi chi tiết từ JSON trả về của API
+        private static async Task<string> GetErrorMessageAsync(HttpResponseMessage response, string fallback)
+        {
+            try
+            {
+                string body = await response.Content.ReadAsStringAsync();
+                if (string.IsNullOrWhiteSpace(body))
+                    return fallback;
+
+                using var doc = JsonDocument.Parse(body);
+                if (doc.RootElement.TryGetProperty("message", out var msgProp))
+                {
+                    string? msg = msgProp.GetString();
+                    if (!string.IsNullOrWhiteSpace(msg))
+                        return msg;
+                }
+            }
+            catch
+            {
+                // Bỏ qua lỗi parse JSON và dùng thông báo mặc định
+            }
+
+            return fallback;
         }
 
         // Hàm phụ trợ: Xóa trắng các ô nhập liệu sau khi thao tác xong

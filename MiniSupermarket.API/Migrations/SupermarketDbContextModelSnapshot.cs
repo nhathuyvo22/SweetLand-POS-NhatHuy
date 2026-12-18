@@ -76,6 +76,66 @@ namespace MiniSupermarket.API.Migrations
                             CategoryId = 5,
                             CategoryName = "Kẹo dẻo & Marshmallow",
                             Description = "Kẹo dẻo trái cây, marshmallow và kẹo mềm"
+                        },
+                        new
+                        {
+                            CategoryId = 7,
+                            CategoryName = "Bánh quy bơ",
+                            Description = "Các loại bánh quy bơ nhập khẩu"
+                        },
+                        new
+                        {
+                            CategoryId = 8,
+                            CategoryName = "Bánh quy socola",
+                            Description = "Bánh quy có nhân hoặc phủ socola"
+                        },
+                        new
+                        {
+                            CategoryId = 9,
+                            CategoryName = "Chocolate đen",
+                            Description = "Chocolate đen với nhiều hàm lượng cacao"
+                        },
+                        new
+                        {
+                            CategoryId = 10,
+                            CategoryName = "Chocolate sữa",
+                            Description = "Chocolate sữa nhập khẩu"
+                        },
+                        new
+                        {
+                            CategoryId = 11,
+                            CategoryName = "Kẹo trái cây",
+                            Description = "Kẹo cứng hương vị trái cây"
+                        },
+                        new
+                        {
+                            CategoryId = 12,
+                            CategoryName = "Bánh snack",
+                            Description = "Snack đóng gói nhiều hương vị"
+                        },
+                        new
+                        {
+                            CategoryId = 13,
+                            CategoryName = "Bánh gạo",
+                            Description = "Bánh gạo giòn và bánh gạo ăn nhẹ"
+                        },
+                        new
+                        {
+                            CategoryId = 14,
+                            CategoryName = "Kẹo bạc hà",
+                            Description = "Kẹo bạc hà và kẹo the mát"
+                        },
+                        new
+                        {
+                            CategoryId = 15,
+                            CategoryName = "Bánh quy nhân kem",
+                            Description = "Bánh quy kẹp nhân kem"
+                        },
+                        new
+                        {
+                            CategoryId = 16,
+                            CategoryName = "Ngũ cốc ăn vặt",
+                            Description = "Ngũ cốc đóng gói dùng làm đồ ăn nhẹ"
                         });
                 });
 
@@ -147,6 +207,114 @@ namespace MiniSupermarket.API.Migrations
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
                             RewardPoints = 10
+                        },
+                        new
+                        {
+                            CustomerId = 4,
+                            Address = "Quận 12, TP. Hồ Chí Minh",
+                            CustomerName = "Nguyễn Thị Mai",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0934567890",
+                            RewardPoints = 30
+                        },
+                        new
+                        {
+                            CustomerId = 5,
+                            Address = "Quận 12, TP. HCM",
+                            CustomerName = "Phạm Minh Đức",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0901234501",
+                            RewardPoints = 80
+                        },
+                        new
+                        {
+                            CustomerId = 6,
+                            Address = "Thủ Đức, TP. HCM",
+                            CustomerName = "Hoàng Thị Lan",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0901234502",
+                            RewardPoints = 220
+                        },
+                        new
+                        {
+                            CustomerId = 7,
+                            Address = "Quận Bình Thạnh, TP. HCM",
+                            CustomerName = "Võ Quốc Bảo",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0901234503",
+                            RewardPoints = 0
+                        },
+                        new
+                        {
+                            CustomerId = 8,
+                            Address = "Quận Tân Bình, TP. HCM",
+                            CustomerName = "Đặng Ngọc Hân",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0901234504",
+                            RewardPoints = 350
+                        },
+                        new
+                        {
+                            CustomerId = 9,
+                            Address = "Quận 7, TP. HCM",
+                            CustomerName = "Bùi Minh Khang",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0901234505",
+                            RewardPoints = 30
+                        },
+                        new
+                        {
+                            CustomerId = 10,
+                            Address = "Quận Phú Nhuận, TP. HCM",
+                            CustomerName = "Đỗ Thị Thu",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0901234506",
+                            RewardPoints = 120
+                        },
+                        new
+                        {
+                            CustomerId = 11,
+                            Address = "Quận 10, TP. HCM",
+                            CustomerName = "Ngô Thành Nam",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0901234507",
+                            RewardPoints = 500
+                        },
+                        new
+                        {
+                            CustomerId = 12,
+                            Address = "Quận 5, TP. HCM",
+                            CustomerName = "Dương Mỹ Linh",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0901234508",
+                            RewardPoints = 15
+                        },
+                        new
+                        {
+                            CustomerId = 13,
+                            Address = "Quận 8, TP. HCM",
+                            CustomerName = "Trương Hoàng Phúc",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0901234509",
+                            RewardPoints = 75
+                        },
+                        new
+                        {
+                            CustomerId = 14,
+                            Address = "Quận Bình Tân, TP. HCM",
+                            CustomerName = "Lý Thanh Tâm",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0901234510",
+                            RewardPoints = 10
+                        },
+                        new
+                        {
+                            CustomerId = 15,
+                            Address = "Quận 11, TP. HCM",
+                            CustomerName = "Mai Quốc Hưng",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0901234511",
+                            RewardPoints = 180
                         });
                 });
 
@@ -196,6 +364,173 @@ namespace MiniSupermarket.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Orders");
+
+                    b.HasData(
+                        new
+                        {
+                            OrderId = 1,
+                            CashierUsername = "cashier01",
+                            CreatedDate = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 1,
+                            FinalAmount = 85000m,
+                            OrderCode = "SL-20261212-001",
+                            RewardPoints = 0,
+                            TotalItems = 1
+                        },
+                        new
+                        {
+                            OrderId = 2,
+                            CashierUsername = "cashier02",
+                            CreatedDate = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 2,
+                            FinalAmount = 70000m,
+                            OrderCode = "SL-20261212-002",
+                            RewardPoints = 0,
+                            TotalItems = 2
+                        },
+                        new
+                        {
+                            OrderId = 3,
+                            CashierUsername = "cashier03",
+                            CreatedDate = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 3,
+                            FinalAmount = 216000m,
+                            OrderCode = "SL-20261212-003",
+                            RewardPoints = 0,
+                            TotalItems = 3
+                        },
+                        new
+                        {
+                            OrderId = 4,
+                            CashierUsername = "cashier04",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 4,
+                            FinalAmount = 59000m,
+                            OrderCode = "SL-20261212-004",
+                            RewardPoints = 0,
+                            TotalItems = 1
+                        },
+                        new
+                        {
+                            OrderId = 5,
+                            CashierUsername = "cashier05",
+                            CreatedDate = new DateTime(2026, 12, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 5,
+                            FinalAmount = 50000m,
+                            OrderCode = "SL-20261212-005",
+                            RewardPoints = 0,
+                            TotalItems = 2
+                        },
+                        new
+                        {
+                            OrderId = 6,
+                            CashierUsername = "cashier06",
+                            CreatedDate = new DateTime(2026, 12, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 6,
+                            FinalAmount = 165000m,
+                            OrderCode = "SL-20261212-006",
+                            RewardPoints = 0,
+                            TotalItems = 3
+                        },
+                        new
+                        {
+                            OrderId = 7,
+                            CashierUsername = "cashier07",
+                            CreatedDate = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 7,
+                            FinalAmount = 30000m,
+                            OrderCode = "SL-20261212-007",
+                            RewardPoints = 0,
+                            TotalItems = 1
+                        },
+                        new
+                        {
+                            OrderId = 8,
+                            CashierUsername = "cashier08",
+                            CreatedDate = new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 8,
+                            FinalAmount = 98000m,
+                            OrderCode = "SL-20261212-008",
+                            RewardPoints = 0,
+                            TotalItems = 2
+                        },
+                        new
+                        {
+                            OrderId = 9,
+                            CashierUsername = "cashier01",
+                            CreatedDate = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 9,
+                            FinalAmount = 117000m,
+                            OrderCode = "SL-20261212-009",
+                            RewardPoints = 0,
+                            TotalItems = 3
+                        },
+                        new
+                        {
+                            OrderId = 10,
+                            CashierUsername = "cashier02",
+                            CreatedDate = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 10,
+                            FinalAmount = 45000m,
+                            OrderCode = "SL-20261212-010",
+                            RewardPoints = 0,
+                            TotalItems = 1
+                        },
+                        new
+                        {
+                            OrderId = 11,
+                            CashierUsername = "cashier03",
+                            CreatedDate = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 11,
+                            FinalAmount = 70000m,
+                            OrderCode = "SL-20261212-011",
+                            RewardPoints = 0,
+                            TotalItems = 2
+                        },
+                        new
+                        {
+                            OrderId = 12,
+                            CashierUsername = "cashier04",
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 12,
+                            FinalAmount = 66000m,
+                            OrderCode = "SL-20261212-012",
+                            RewardPoints = 0,
+                            TotalItems = 3
+                        },
+                        new
+                        {
+                            OrderId = 13,
+                            CashierUsername = "cashier05",
+                            CreatedDate = new DateTime(2026, 11, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 13,
+                            FinalAmount = 65000m,
+                            OrderCode = "SL-20261212-013",
+                            RewardPoints = 0,
+                            TotalItems = 1
+                        },
+                        new
+                        {
+                            OrderId = 14,
+                            CashierUsername = "cashier06",
+                            CreatedDate = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 14,
+                            FinalAmount = 84000m,
+                            OrderCode = "SL-20261212-014",
+                            RewardPoints = 0,
+                            TotalItems = 2
+                        },
+                        new
+                        {
+                            OrderId = 15,
+                            CashierUsername = "cashier07",
+                            CreatedDate = new DateTime(2026, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 15,
+                            FinalAmount = 207000m,
+                            OrderCode = "SL-20261212-015",
+                            RewardPoints = 0,
+                            TotalItems = 3
+                        });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.OrderDetail", b =>
@@ -230,6 +565,143 @@ namespace MiniSupermarket.API.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("OrderDetails");
+
+                    b.HasData(
+                        new
+                        {
+                            OrderDetailId = 1,
+                            LineTotal = 85000m,
+                            OrderId = 1,
+                            ProductId = 1,
+                            Quantity = 1,
+                            UnitPrice = 85000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 2,
+                            LineTotal = 70000m,
+                            OrderId = 2,
+                            ProductId = 2,
+                            Quantity = 2,
+                            UnitPrice = 35000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 3,
+                            LineTotal = 216000m,
+                            OrderId = 3,
+                            ProductId = 3,
+                            Quantity = 3,
+                            UnitPrice = 72000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 4,
+                            LineTotal = 59000m,
+                            OrderId = 4,
+                            ProductId = 4,
+                            Quantity = 1,
+                            UnitPrice = 59000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 5,
+                            LineTotal = 50000m,
+                            OrderId = 5,
+                            ProductId = 5,
+                            Quantity = 2,
+                            UnitPrice = 25000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 6,
+                            LineTotal = 165000m,
+                            OrderId = 6,
+                            ProductId = 6,
+                            Quantity = 3,
+                            UnitPrice = 55000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 7,
+                            LineTotal = 30000m,
+                            OrderId = 7,
+                            ProductId = 7,
+                            Quantity = 1,
+                            UnitPrice = 30000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 8,
+                            LineTotal = 98000m,
+                            OrderId = 8,
+                            ProductId = 8,
+                            Quantity = 2,
+                            UnitPrice = 49000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 9,
+                            LineTotal = 117000m,
+                            OrderId = 9,
+                            ProductId = 9,
+                            Quantity = 3,
+                            UnitPrice = 39000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 10,
+                            LineTotal = 45000m,
+                            OrderId = 10,
+                            ProductId = 10,
+                            Quantity = 1,
+                            UnitPrice = 45000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 11,
+                            LineTotal = 70000m,
+                            OrderId = 11,
+                            ProductId = 11,
+                            Quantity = 2,
+                            UnitPrice = 35000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 12,
+                            LineTotal = 66000m,
+                            OrderId = 12,
+                            ProductId = 12,
+                            Quantity = 3,
+                            UnitPrice = 22000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 13,
+                            LineTotal = 65000m,
+                            OrderId = 13,
+                            ProductId = 13,
+                            Quantity = 1,
+                            UnitPrice = 65000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 14,
+                            LineTotal = 84000m,
+                            OrderId = 14,
+                            ProductId = 14,
+                            Quantity = 2,
+                            UnitPrice = 42000m
+                        },
+                        new
+                        {
+                            OrderDetailId = 15,
+                            LineTotal = 207000m,
+                            OrderId = 15,
+                            ProductId = 15,
+                            Quantity = 3,
+                            UnitPrice = 69000m
+                        });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.Product", b =>
@@ -277,6 +749,173 @@ namespace MiniSupermarket.API.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            Barcode = "SL000001",
+                            CategoryId = 1,
+                            CostPrice = 65000m,
+                            ProductName = "Bánh quy bơ Danish",
+                            SellingPrice = 85000m,
+                            StockQuantity = 50,
+                            Unit = "Hộp"
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            Barcode = "SL000002",
+                            CategoryId = 8,
+                            CostPrice = 25000m,
+                            ProductName = "Bánh quy socola Oreo",
+                            SellingPrice = 35000m,
+                            StockQuantity = 80,
+                            Unit = "Gói"
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            Barcode = "SL000003",
+                            CategoryId = 15,
+                            CostPrice = 55000m,
+                            ProductName = "Bánh quy nhân kem Lotus",
+                            SellingPrice = 72000m,
+                            StockQuantity = 40,
+                            Unit = "Hộp"
+                        },
+                        new
+                        {
+                            ProductId = 4,
+                            Barcode = "SL000004",
+                            CategoryId = 9,
+                            CostPrice = 45000m,
+                            ProductName = "Chocolate đen Hershey",
+                            SellingPrice = 59000m,
+                            StockQuantity = 35,
+                            Unit = "Thanh"
+                        },
+                        new
+                        {
+                            ProductId = 5,
+                            Barcode = "SL000005",
+                            CategoryId = 10,
+                            CostPrice = 18000m,
+                            ProductName = "Chocolate sữa KitKat",
+                            SellingPrice = 25000m,
+                            StockQuantity = 100,
+                            Unit = "Thanh"
+                        },
+                        new
+                        {
+                            ProductId = 6,
+                            Barcode = "SL000006",
+                            CategoryId = 5,
+                            CostPrice = 42000m,
+                            ProductName = "Kẹo dẻo Haribo Goldbears",
+                            SellingPrice = 55000m,
+                            StockQuantity = 60,
+                            Unit = "Gói"
+                        },
+                        new
+                        {
+                            ProductId = 7,
+                            Barcode = "SL000007",
+                            CategoryId = 11,
+                            CostPrice = 22000m,
+                            ProductName = "Kẹo trái cây Alpenliebe",
+                            SellingPrice = 30000m,
+                            StockQuantity = 70,
+                            Unit = "Gói"
+                        },
+                        new
+                        {
+                            ProductId = 8,
+                            Barcode = "SL000008",
+                            CategoryId = 3,
+                            CostPrice = 35000m,
+                            ProductName = "Snack khoai tây Pringles",
+                            SellingPrice = 49000m,
+                            StockQuantity = 45,
+                            Unit = "Lon"
+                        },
+                        new
+                        {
+                            ProductId = 9,
+                            Barcode = "SL000009",
+                            CategoryId = 12,
+                            CostPrice = 28000m,
+                            ProductName = "Snack rong biển Tao Kae Noi",
+                            SellingPrice = 39000m,
+                            StockQuantity = 55,
+                            Unit = "Gói"
+                        },
+                        new
+                        {
+                            ProductId = 10,
+                            Barcode = "SL000010",
+                            CategoryId = 4,
+                            CostPrice = 32000m,
+                            ProductName = "Bánh wafer Loacker",
+                            SellingPrice = 45000m,
+                            StockQuantity = 65,
+                            Unit = "Gói"
+                        },
+                        new
+                        {
+                            ProductId = 11,
+                            Barcode = "SL000011",
+                            CategoryId = 13,
+                            CostPrice = 26000m,
+                            ProductName = "Bánh gạo Orion",
+                            SellingPrice = 35000m,
+                            StockQuantity = 50,
+                            Unit = "Gói"
+                        },
+                        new
+                        {
+                            ProductId = 12,
+                            Barcode = "SL000012",
+                            CategoryId = 14,
+                            CostPrice = 15000m,
+                            ProductName = "Kẹo bạc hà Mentos",
+                            SellingPrice = 22000m,
+                            StockQuantity = 90,
+                            Unit = "Cuộn"
+                        },
+                        new
+                        {
+                            ProductId = 13,
+                            Barcode = "SL000013",
+                            CategoryId = 7,
+                            CostPrice = 48000m,
+                            ProductName = "Bánh quy bơ LU",
+                            SellingPrice = 65000m,
+                            StockQuantity = 40,
+                            Unit = "Hộp"
+                        },
+                        new
+                        {
+                            ProductId = 14,
+                            Barcode = "SL000014",
+                            CategoryId = 5,
+                            CostPrice = 30000m,
+                            ProductName = "Marshmallow vị dâu",
+                            SellingPrice = 42000m,
+                            StockQuantity = 35,
+                            Unit = "Gói"
+                        },
+                        new
+                        {
+                            ProductId = 15,
+                            Barcode = "SL000015",
+                            CategoryId = 16,
+                            CostPrice = 52000m,
+                            ProductName = "Ngũ cốc ăn vặt Kellogg's",
+                            SellingPrice = 69000m,
+                            StockQuantity = 30,
+                            Unit = "Hộp"
+                        });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.User", b =>
@@ -318,6 +957,143 @@ namespace MiniSupermarket.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1,
+                            FullName = "Admin Sweet Land",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEM/uzgapRdpNhgha4g42XCSoMu0EyrMvFClJpJMYNy9L5q1Y8nb/I7m5TZrRSnY3PA==",
+                            Role = "Admin",
+                            Username = "admin"
+                        },
+                        new
+                        {
+                            UserId = 2,
+                            FullName = "Nguyễn Văn An",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAENRddZLagKTm2DsSGjdgPFicP+aljRwDkpn2iUXDehY9bZcfuWetrXaKOScTXKBoow==",
+                            Role = "Cashier",
+                            Username = "cashier01"
+                        },
+                        new
+                        {
+                            UserId = 3,
+                            FullName = "Trần Thị Bình",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEHBJCqDWwCrqWTesS+TyenL6dqfbb7OK+Pc0Mjo86Y6oqXKxAubQc+RDdnyF8NxubQ==",
+                            Role = "Cashier",
+                            Username = "cashier02"
+                        },
+                        new
+                        {
+                            UserId = 4,
+                            FullName = "Lê Hoàng Nam",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJyvUcD2Ci+aei04Ejf8PN90ynisajPVx1seqXPKZG3DFTo3yzwpGe1QoWssaAYTFg==",
+                            Role = "Cashier",
+                            Username = "cashier03"
+                        },
+                        new
+                        {
+                            UserId = 5,
+                            FullName = "Phạm Minh Anh",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEE5oCHHEMApUnUK8/mTA7YtUe1FPJkDBe2WuKhl/9lgjIATZV69JJtXqAkWnzOKhkQ==",
+                            Role = "Cashier",
+                            Username = "cashier04"
+                        },
+                        new
+                        {
+                            UserId = 6,
+                            FullName = "Võ Thanh Tùng",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJ8ppvwmISvNSJBL5zPKIqZeH73iPOPwdnCJwg4pDwRsKQr3uM16ziLoj+25Gaf33Q==",
+                            Role = "Cashier",
+                            Username = "cashier05"
+                        },
+                        new
+                        {
+                            UserId = 7,
+                            FullName = "Đặng Ngọc Mai",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFEDeZI23e+2GVrNj2mYAmhSQSFVYkv4vvGE+FQ+kMgiEBgoeTn98dxQG7+bMp47Uw==",
+                            Role = "Cashier",
+                            Username = "cashier06"
+                        },
+                        new
+                        {
+                            UserId = 8,
+                            FullName = "Bùi Quốc Huy",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEDrvVQ+Z2qkYj9yFSoF9kd9XJoKSI8jJblHjPVCi1UFzsRCyKStVIDUQIVGtcAayCw==",
+                            Role = "Cashier",
+                            Username = "cashier07"
+                        },
+                        new
+                        {
+                            UserId = 9,
+                            FullName = "Hoàng Thu Hà",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPdvYdeT6GNE3sWxcQgcoBLywWxr7ymlTd7oje0jabgQiyaxKpUDATn6hK7zCleHWw==",
+                            Role = "Cashier",
+                            Username = "cashier08"
+                        },
+                        new
+                        {
+                            UserId = 10,
+                            FullName = "Nguyễn Thành Đạt",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEB/kato9hfyCtifOX3N3j39liHSVM2iyKrKTR7dCL4Lmworzq9QPpXjiNEJ/b1nd0w==",
+                            Role = "Warehouse",
+                            Username = "warehouse01"
+                        },
+                        new
+                        {
+                            UserId = 11,
+                            FullName = "Trần Quốc Bảo",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJepfS+lZYhKqbbiCYw+ce+plRyEihh/AwSsBOWMTLj9AbwEapX/N2JDqWlRaYq69Q==",
+                            Role = "Warehouse",
+                            Username = "warehouse02"
+                        },
+                        new
+                        {
+                            UserId = 12,
+                            FullName = "Lê Thị Ngọc",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJVjOCTXeQqYiUpUYCXLt0yVHJ9mcE8hEf3Qvru6OAdtCRQXcbObQDhELsGF9VCvkA==",
+                            Role = "Warehouse",
+                            Username = "warehouse03"
+                        },
+                        new
+                        {
+                            UserId = 13,
+                            FullName = "Phạm Văn Long",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEJ0tZPnT9CVWv3abIgPaNYVRnXp3B+asYLnJBB61MjgCfEyfVbxDE+m7QpZJNoQAoQ==",
+                            Role = "Warehouse",
+                            Username = "warehouse04"
+                        },
+                        new
+                        {
+                            UserId = 14,
+                            FullName = "Đỗ Minh Khang",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEP7duGHOq96uKp0udFaSEVOKsZbfzOH52rVYUtKQtMxtuvnmY3729NxZ+Vvjv09VIA==",
+                            Role = "Warehouse",
+                            Username = "warehouse05"
+                        },
+                        new
+                        {
+                            UserId = 15,
+                            FullName = "Trần Minh Tuấn",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEMLbiHP8Ah9ZCgB3OdKPwTBlypgEhGxbYHVSLlx91L9NWZTICVAGSn+mk//9aeKYgA==",
+                            Role = "Admin",
+                            Username = "admin02"
+                        });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.Order", b =>

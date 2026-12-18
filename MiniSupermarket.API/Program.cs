@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using MiniSupermarket.API.Data;
-using MiniSupermarket.API.Data.Seeders;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -76,22 +75,14 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
-// 4. Tự động cập nhật Database và chạy Seeder
+// 4. Tự động cập nhật Database
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider
         .GetRequiredService<SupermarketDbContext>();
 
-    // Áp dụng các Migration trước khi tạo dữ liệu mẫu
+    // Áp dụng các Migration
     await context.Database.MigrateAsync();
-
-    // Chạy Seeder theo thứ tự quan hệ khóa ngoại
-    await UserSeeder.SeedAsync(context);
-    await CategorySeeder.SeedAsync(context);
-    await ProductSeeder.SeedAsync(context);
-    await CustomerSeeder.SeedAsync(context);
-    await OrderSeeder.SeedAsync(context);
-    await OrderDetailSeeder.SeedAsync(context);
 }
 
 // 5. Cấu hình HTTP Pipeline

@@ -144,6 +144,17 @@ namespace MiniSupermarket.API.Controllers
                 });
             }
 
+            bool hasProducts = await _context.Products
+                .AnyAsync(p => p.CategoryId == id);
+
+            if (hasProducts)
+            {
+                return Conflict(new
+                {
+                    message = "Không thể xóa nhóm hàng này vì vẫn còn sản phẩm đang thuộc nhóm hàng!"
+                });
+            }
+
             _context.Categories.Remove(existing);
             await _context.SaveChangesAsync();
 
