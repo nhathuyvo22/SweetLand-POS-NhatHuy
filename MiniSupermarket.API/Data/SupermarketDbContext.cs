@@ -40,21 +40,21 @@ namespace MiniSupermarket.API.Data
                 .HasDefaultValue(true);
 
             modelBuilder.Entity<User>().HasData(
-                new User { UserId = 1, Username = "admin", PasswordHash = "AQAAAAIAAYagAAAAEM/uzgapRdpNhgha4g42XCSoMu0EyrMvFClJpJMYNy9L5q1Y8nb/I7m5TZrRSnY3PA==", FullName = "Admin Sweet Land", Role = "Admin", IsActive = true },
-                new User { UserId = 2, Username = "cashier01", PasswordHash = "AQAAAAIAAYagAAAAENRddZLagKTm2DsSGjdgPFicP+aljRwDkpn2iUXDehY9bZcfuWetrXaKOScTXKBoow==", FullName = "Nguyễn Văn An", Role = "Cashier", IsActive = true },
-                new User { UserId = 3, Username = "cashier02", PasswordHash = "AQAAAAIAAYagAAAAEHBJCqDWwCrqWTesS+TyenL6dqfbb7OK+Pc0Mjo86Y6oqXKxAubQc+RDdnyF8NxubQ==", FullName = "Trần Thị Bình", Role = "Cashier", IsActive = true },
-                new User { UserId = 4, Username = "cashier03", PasswordHash = "AQAAAAIAAYagAAAAEJyvUcD2Ci+aei04Ejf8PN90ynisajPVx1seqXPKZG3DFTo3yzwpGe1QoWssaAYTFg==", FullName = "Lê Hoàng Nam", Role = "Cashier", IsActive = true },
-                new User { UserId = 5, Username = "cashier04", PasswordHash = "AQAAAAIAAYagAAAAEE5oCHHEMApUnUK8/mTA7YtUe1FPJkDBe2WuKhl/9lgjIATZV69JJtXqAkWnzOKhkQ==", FullName = "Phạm Minh Anh", Role = "Cashier", IsActive = true },
-                new User { UserId = 6, Username = "cashier05", PasswordHash = "AQAAAAIAAYagAAAAEJ8ppvwmISvNSJBL5zPKIqZeH73iPOPwdnCJwg4pDwRsKQr3uM16ziLoj+25Gaf33Q==", FullName = "Võ Thanh Tùng", Role = "Cashier", IsActive = true },
-                new User { UserId = 7, Username = "cashier06", PasswordHash = "AQAAAAIAAYagAAAAEFEDeZI23e+2GVrNj2mYAmhSQSFVYkv4vvGE+FQ+kMgiEBgoeTn98dxQG7+bMp47Uw==", FullName = "Đặng Ngọc Mai", Role = "Cashier", IsActive = true },
-                new User { UserId = 8, Username = "cashier07", PasswordHash = "AQAAAAIAAYagAAAAEDrvVQ+Z2qkYj9yFSoF9kd9XJoKSI8jJblHjPVCi1UFzsRCyKStVIDUQIVGtcAayCw==", FullName = "Bùi Quốc Huy", Role = "Cashier", IsActive = true },
-                new User { UserId = 9, Username = "cashier08", PasswordHash = "AQAAAAIAAYagAAAAEPdvYdeT6GNE3sWxcQgcoBLywWxr7ymlTd7oje0jabgQiyaxKpUDATn6hK7zCleHWw==", FullName = "Hoàng Thu Hà", Role = "Cashier", IsActive = true },
-                new User { UserId = 10, Username = "warehouse01", PasswordHash = "AQAAAAIAAYagAAAAEB/kato9hfyCtifOX3N3j39liHSVM2iyKrKTR7dCL4Lmworzq9QPpXjiNEJ/b1nd0w==", FullName = "Nguyễn Thành Đạt", Role = "Warehouse", IsActive = true },
-                new User { UserId = 11, Username = "warehouse02", PasswordHash = "AQAAAAIAAYagAAAAEJepfS+lZYhKqbbiCYw+ce+plRyEihh/AwSsBOWMTLj9AbwEapX/N2JDqWlRaYq69Q==", FullName = "Trần Quốc Bảo", Role = "Warehouse", IsActive = true },
-                new User { UserId = 12, Username = "warehouse03", PasswordHash = "AQAAAAIAAYagAAAAEJVjOCTXeQqYiUpUYCXLt0yVHJ9mcE8hEf3Qvru6OAdtCRQXcbObQDhELsGF9VCvkA==", FullName = "Lê Thị Ngọc", Role = "Warehouse", IsActive = true },
-                new User { UserId = 13, Username = "warehouse04", PasswordHash = "AQAAAAIAAYagAAAAEJ0tZPnT9CVWv3abIgPaNYVRnXp3B+asYLnJBB61MjgCfEyfVbxDE+m7QpZJNoQAoQ==", FullName = "Phạm Văn Long", Role = "Warehouse", IsActive = true },
-                new User { UserId = 14, Username = "warehouse05", PasswordHash = "AQAAAAIAAYagAAAAEP7duGHOq96uKp0udFaSEVOKsZbfzOH52rVYUtKQtMxtuvnmY3729NxZ+Vvjv09VIA==", FullName = "Đỗ Minh Khang", Role = "Warehouse", IsActive = true },
-                new User { UserId = 15, Username = "admin02", PasswordHash = "AQAAAAIAAYagAAAAEMLbiHP8Ah9ZCgB3OdKPwTBlypgEhGxbYHVSLlx91L9NWZTICVAGSn+mk//9aeKYgA==", FullName = "Trần Minh Tuấn", Role = "Admin", IsActive = true }
+                new User { UserId = 1, Username = "admin01", PasswordHash = "AQAAAAIAAYagAAAAECw7HxQyqIrw/UvLDfS7SuhX0TnBSdAvAz6uAZsblxiUxe/6OOHLq78165YnvReFyg==", FullName = "Admin Sweet Land", Role = "Admin", IsActive = true },
+                new User { UserId = 2, Username = "cashier01", PasswordHash = "AQAAAAIAAYagAAAAEAJeTdRE0Dj37Y3bbhDb8z2kxdZDXYjOZmVSE8W6Or+SuNHV3fuXmTeoi7yUbTLIsg==", FullName = "Nguyễn Văn An", Role = "Cashier", IsActive = true },
+                new User { UserId = 3, Username = "cashier02", PasswordHash = "AQAAAAIAAYagAAAAEGNEeDh5agYZSdLDUIji6B0gygAAvwZepStXKSFpC9rBIJ4Xq26W9Z8XweP1JDQGxA==", FullName = "Trần Thị Bình", Role = "Cashier", IsActive = true },
+                new User { UserId = 4, Username = "cashier03", PasswordHash = "AQAAAAIAAYagAAAAEP1Ob84i2u1tzLKxVs8EjvYOPkuzWK2cO/7QFeztp2h9R9hIX5YFbtXpTVyVc3Bp8g==", FullName = "Lê Hoàng Nam", Role = "Cashier", IsActive = true },
+                new User { UserId = 5, Username = "cashier04", PasswordHash = "AQAAAAIAAYagAAAAEDYjzBqC22zJCTrnzOJbmpT/xW0AapywEvKv/TWmDD8k37VCrm+roycQ92mfg38j/w==", FullName = "Phạm Minh Anh", Role = "Cashier", IsActive = true },
+                new User { UserId = 6, Username = "cashier05", PasswordHash = "AQAAAAIAAYagAAAAEEUVQ73XFOiYYYNowEXakSjnWAMBHfxJQsaqOdkb2qoTAiHIiCImrB8U7yqMm/XYfg==", FullName = "Võ Thanh Tùng", Role = "Cashier", IsActive = true },
+                new User { UserId = 7, Username = "cashier06", PasswordHash = "AQAAAAIAAYagAAAAEBXY5UDqg8XUCl9PI2A8sQFKozG67eeAC9Ls+19D1Yrq80b9/qCSkfxyZ1bnOXfzsw==", FullName = "Đặng Ngọc Mai", Role = "Cashier", IsActive = true },
+                new User { UserId = 8, Username = "cashier07", PasswordHash = "AQAAAAIAAYagAAAAEJqXJy/jEW4LysZo9T1mnoMeV8w1DoGnGEfW9Qe1F5rsPIBDNoH2jpFTWv6nmssgiw==", FullName = "Bùi Quốc Huy", Role = "Cashier", IsActive = true },
+                new User { UserId = 9, Username = "cashier08", PasswordHash = "AQAAAAIAAYagAAAAECzN306XCdy7Z0+Q1vLegrM/AU9po2CSaZTGL2w1gAOukUe8nlk+LPBQMovZ9D8xqQ==", FullName = "Hoàng Thu Hà", Role = "Cashier", IsActive = true },
+                new User { UserId = 10, Username = "warehouse01", PasswordHash = "AQAAAAIAAYagAAAAEBWkYgPrVufWowClidTTM1c5irT4AE4/ywHT4gVa0HTygCwhjjBlB/2rN9kVh4RFkg==", FullName = "Nguyễn Thành Đạt", Role = "Warehouse", IsActive = true },
+                new User { UserId = 11, Username = "warehouse02", PasswordHash = "AQAAAAIAAYagAAAAECoxC1F2GS4dBQYLBcibQeW913oxjrlRrY8Zrtl1EfkzifP2Aqyc9TwtWHjYQq2V+w==", FullName = "Trần Quốc Bảo", Role = "Warehouse", IsActive = true },
+                new User { UserId = 12, Username = "warehouse03", PasswordHash = "AQAAAAIAAYagAAAAEA6wpSXp3gONWpGub97K64ypkq2jYLEe9a+LQ/RXHgLR2NGKBU4HpTWXTiXOiX5HxQ==", FullName = "Lê Thị Ngọc", Role = "Warehouse", IsActive = true },
+                new User { UserId = 13, Username = "warehouse04", PasswordHash = "AQAAAAIAAYagAAAAEOffVDVapZIBzWZmB50PpFI+FvP0lY84yddfS3Ao8M2Oso+W1Th4g8SgFEz3mA8wSw==", FullName = "Phạm Văn Long", Role = "Warehouse", IsActive = true },
+                new User { UserId = 14, Username = "warehouse05", PasswordHash = "AQAAAAIAAYagAAAAEPO4MND+E/Y7KCBuznymVl4rZc3WwRQICBLETDda6dV4kL0QN/M7k6aWe9sJbpixxg==", FullName = "Đỗ Minh Khang", Role = "Warehouse", IsActive = true },
+                new User { UserId = 15, Username = "admin02", PasswordHash = "AQAAAAIAAYagAAAAEF3Dgt3hGJtr4YZZZKF2Vl2tVc/78NZSQHPrn6ZNx8nhTQXcn+gsQLO5iRxT85hp8g==", FullName = "Trần Minh Tuấn", Role = "Admin", IsActive = true }
             );
 
             // ==========================================
@@ -107,21 +107,21 @@ namespace MiniSupermarket.API.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Product>().HasData(
-                new Product { ProductId = 1, Barcode = "SL000001", ProductName = "Bánh quy bơ Danish", CategoryId = 1, CostPrice = 65000m, SellingPrice = 85000m, StockQuantity = 50, Unit = "Hộp" },
-                new Product { ProductId = 2, Barcode = "SL000002", ProductName = "Bánh quy socola Oreo", CategoryId = 8, CostPrice = 25000m, SellingPrice = 35000m, StockQuantity = 80, Unit = "Gói" },
-                new Product { ProductId = 3, Barcode = "SL000003", ProductName = "Bánh quy nhân kem Lotus", CategoryId = 15, CostPrice = 55000m, SellingPrice = 72000m, StockQuantity = 40, Unit = "Hộp" },
-                new Product { ProductId = 4, Barcode = "SL000004", ProductName = "Chocolate đen Hershey", CategoryId = 9, CostPrice = 45000m, SellingPrice = 59000m, StockQuantity = 35, Unit = "Thanh" },
-                new Product { ProductId = 5, Barcode = "SL000005", ProductName = "Chocolate sữa KitKat", CategoryId = 10, CostPrice = 18000m, SellingPrice = 25000m, StockQuantity = 100, Unit = "Thanh" },
-                new Product { ProductId = 6, Barcode = "SL000006", ProductName = "Kẹo dẻo Haribo Goldbears", CategoryId = 5, CostPrice = 42000m, SellingPrice = 55000m, StockQuantity = 60, Unit = "Gói" },
-                new Product { ProductId = 7, Barcode = "SL000007", ProductName = "Kẹo trái cây Alpenliebe", CategoryId = 11, CostPrice = 22000m, SellingPrice = 30000m, StockQuantity = 70, Unit = "Gói" },
-                new Product { ProductId = 8, Barcode = "SL000008", ProductName = "Snack khoai tây Pringles", CategoryId = 3, CostPrice = 35000m, SellingPrice = 49000m, StockQuantity = 45, Unit = "Lon" },
-                new Product { ProductId = 9, Barcode = "SL000009", ProductName = "Snack rong biển Tao Kae Noi", CategoryId = 12, CostPrice = 28000m, SellingPrice = 39000m, StockQuantity = 55, Unit = "Gói" },
-                new Product { ProductId = 10, Barcode = "SL000010", ProductName = "Bánh wafer Loacker", CategoryId = 4, CostPrice = 32000m, SellingPrice = 45000m, StockQuantity = 65, Unit = "Gói" },
-                new Product { ProductId = 11, Barcode = "SL000011", ProductName = "Bánh gạo Orion", CategoryId = 13, CostPrice = 26000m, SellingPrice = 35000m, StockQuantity = 50, Unit = "Gói" },
-                new Product { ProductId = 12, Barcode = "SL000012", ProductName = "Kẹo bạc hà Mentos", CategoryId = 14, CostPrice = 15000m, SellingPrice = 22000m, StockQuantity = 90, Unit = "Cuộn" },
-                new Product { ProductId = 13, Barcode = "SL000013", ProductName = "Bánh quy bơ LU", CategoryId = 7, CostPrice = 48000m, SellingPrice = 65000m, StockQuantity = 40, Unit = "Hộp" },
-                new Product { ProductId = 14, Barcode = "SL000014", ProductName = "Marshmallow vị dâu", CategoryId = 5, CostPrice = 30000m, SellingPrice = 42000m, StockQuantity = 35, Unit = "Gói" },
-                new Product { ProductId = 15, Barcode = "SL000015", ProductName = "Ngũ cốc ăn vặt Kellogg's", CategoryId = 16, CostPrice = 52000m, SellingPrice = 69000m, StockQuantity = 30, Unit = "Hộp" }
+                new Product { ProductId = 1, Barcode = "SL000001", ProductName = "Bánh quy bơ Danish", CategoryId = 1, CostPrice = 65000m, SellingPrice = 85000m, StockQuantity = 50, Unit = "Hộp", Origin = "Châu Âu", ExpiryDate = new DateTime(2027, 10, 15) },
+                new Product { ProductId = 2, Barcode = "SL000002", ProductName = "Bánh quy socola Oreo", CategoryId = 8, CostPrice = 25000m, SellingPrice = 35000m, StockQuantity = 80, Unit = "Gói", Origin = "Mỹ", ExpiryDate = new DateTime(2027, 9, 20) },
+                new Product { ProductId = 3, Barcode = "SL000003", ProductName = "Bánh quy nhân kem Lotus", CategoryId = 15, CostPrice = 55000m, SellingPrice = 72000m, StockQuantity = 40, Unit = "Hộp", Origin = "Châu Âu", ExpiryDate = new DateTime(2027, 8, 30) },
+                new Product { ProductId = 4, Barcode = "SL000004", ProductName = "Chocolate đen Hershey", CategoryId = 9, CostPrice = 45000m, SellingPrice = 59000m, StockQuantity = 8, Unit = "Thanh", Origin = "Mỹ", ExpiryDate = new DateTime(2027, 1, 10) },
+                new Product { ProductId = 5, Barcode = "SL000005", ProductName = "Chocolate sữa KitKat", CategoryId = 10, CostPrice = 18000m, SellingPrice = 25000m, StockQuantity = 100, Unit = "Thanh", Origin = "Nhật Bản", ExpiryDate = new DateTime(2027, 11, 15) },
+                new Product { ProductId = 6, Barcode = "SL000006", ProductName = "Kẹo dẻo Haribo Goldbears", CategoryId = 5, CostPrice = 42000m, SellingPrice = 55000m, StockQuantity = 60, Unit = "Gói", Origin = "Châu Âu", ExpiryDate = new DateTime(2027, 7, 25) },
+                new Product { ProductId = 7, Barcode = "SL000007", ProductName = "Kẹo trái cây Alpenliebe", CategoryId = 11, CostPrice = 22000m, SellingPrice = 30000m, StockQuantity = 70, Unit = "Gói", Origin = "Châu Âu", ExpiryDate = new DateTime(2027, 12, 1) },
+                new Product { ProductId = 8, Barcode = "SL000008", ProductName = "Snack khoai tây Pringles", CategoryId = 3, CostPrice = 35000m, SellingPrice = 49000m, StockQuantity = 45, Unit = "Lon", Origin = "Mỹ", ExpiryDate = new DateTime(2027, 6, 18) },
+                new Product { ProductId = 9, Barcode = "SL000009", ProductName = "Snack rong biển Tao Kae Noi", CategoryId = 12, CostPrice = 28000m, SellingPrice = 39000m, StockQuantity = 55, Unit = "Gói", Origin = "Hàn Quốc", ExpiryDate = new DateTime(2027, 5, 12) },
+                new Product { ProductId = 10, Barcode = "SL000010", ProductName = "Bánh wafer Loacker", CategoryId = 4, CostPrice = 32000m, SellingPrice = 45000m, StockQuantity = 65, Unit = "Gói", Origin = "Châu Âu", ExpiryDate = new DateTime(2027, 9, 5) },
+                new Product { ProductId = 11, Barcode = "SL000011", ProductName = "Bánh gạo Orion", CategoryId = 13, CostPrice = 26000m, SellingPrice = 35000m, StockQuantity = 50, Unit = "Gói", Origin = "Hàn Quốc", ExpiryDate = new DateTime(2027, 8, 1) },
+                new Product { ProductId = 12, Barcode = "SL000012", ProductName = "Kẹo bạc hà Mentos", CategoryId = 14, CostPrice = 15000m, SellingPrice = 22000m, StockQuantity = 90, Unit = "Cuộn", Origin = "Nhật Bản", ExpiryDate = new DateTime(2027, 11, 30) },
+                new Product { ProductId = 13, Barcode = "SL000013", ProductName = "Bánh quy bơ LU", CategoryId = 7, CostPrice = 48000m, SellingPrice = 65000m, StockQuantity = 40, Unit = "Hộp", Origin = "Châu Âu", ExpiryDate = new DateTime(2027, 10, 10) },
+                new Product { ProductId = 14, Barcode = "SL000014", ProductName = "Marshmallow vị dâu", CategoryId = 5, CostPrice = 30000m, SellingPrice = 42000m, StockQuantity = 6, Unit = "Gói", Origin = "Nhật Bản", ExpiryDate = new DateTime(2027, 1, 5) },
+                new Product { ProductId = 15, Barcode = "SL000015", ProductName = "Ngũ cốc ăn vặt Kellogg's", CategoryId = 16, CostPrice = 52000m, SellingPrice = 69000m, StockQuantity = 30, Unit = "Hộp", Origin = "Mỹ", ExpiryDate = new DateTime(2027, 7, 15) }
             );
 
             // ==========================================
@@ -178,6 +178,15 @@ namespace MiniSupermarket.API.Data
             modelBuilder.Entity<Order>()
                 .Property(o => o.RewardPoints)
                 .HasDefaultValue(0);
+
+            modelBuilder.Entity<Order>()
+                .Property(o => o.PaymentMethod)
+                .HasDefaultValue("Tiền mặt");
+
+            modelBuilder.Entity<Order>()
+                .Property(o => o.DiscountAmount)
+                .HasPrecision(18, 2)
+                .HasDefaultValue(0m);
 
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Customer)

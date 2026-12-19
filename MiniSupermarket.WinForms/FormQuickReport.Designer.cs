@@ -18,6 +18,7 @@ namespace MiniSupermarket.WinForms
         private Panel panelBestSeller = null!;
         private Label lblBestSellerTitle = null!;
         private Label lblBestSeller = null!;
+        private DataGridView dgvDailyOrders = null!;
 
         protected override void Dispose(bool disposing)
         {
@@ -44,16 +45,18 @@ namespace MiniSupermarket.WinForms
             panelBestSeller = new Panel();
             lblBestSellerTitle = new Label();
             lblBestSeller = new Label();
+            dgvDailyOrders = new DataGridView();
 
             panelFilter.SuspendLayout();
             tlpKpis.SuspendLayout();
             panelOrders.SuspendLayout();
             panelRevenue.SuspendLayout();
             panelBestSeller.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDailyOrders).BeginInit();
             SuspendLayout();
 
             // panelFilter
-            panelFilter.BackColor = Color.White;
+            panelFilter.BackColor = SweetLandTheme.IvoryWhite;
             panelFilter.Dock = DockStyle.Top;
             panelFilter.Height = 64;
             panelFilter.Controls.Add(btnRunReport);
@@ -70,12 +73,12 @@ namespace MiniSupermarket.WinForms
             dtpReportDate.Location = new Point(180, 17);
             dtpReportDate.Size = new Size(160, 26);
 
-            btnRunReport.BackColor = Color.FromArgb(41, 100, 180);
+            btnRunReport.BackColor = SweetLandTheme.CacaoDark;
             btnRunReport.Cursor = Cursors.Hand;
             btnRunReport.FlatAppearance.BorderSize = 0;
             btnRunReport.FlatStyle = FlatStyle.Flat;
             btnRunReport.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnRunReport.ForeColor = Color.White;
+            btnRunReport.ForeColor = SweetLandTheme.IvoryWhite;
             btnRunReport.Location = new Point(360, 14);
             btnRunReport.Size = new Size(150, 34);
             btnRunReport.Text = "Xem báo cáo";
@@ -98,22 +101,29 @@ namespace MiniSupermarket.WinForms
 
             // KPI 1: Orders
             ConfigureKpiCard(panelOrders, lblOrdersTitle, lblTotalOrders,
-                Color.FromArgb(37, 99, 235), "TỔNG SỐ HÓA ĐƠN", "0");
+                SweetLandTheme.CacaoDark, "TỔNG SỐ HÓA ĐƠN", "0");
 
             // KPI 2: Revenue
             ConfigureKpiCard(panelRevenue, lblRevenueTitle, lblTotalRevenue,
-                Color.FromArgb(22, 163, 74), "TỔNG DOANH THU", "0 đ");
+                SweetLandTheme.SuccessGreen, "TỔNG DOANH THU", "0 đ");
 
             // KPI 3: BestSeller
             ConfigureKpiCard(panelBestSeller, lblBestSellerTitle, lblBestSeller,
-                Color.FromArgb(217, 119, 6), "MẶT HÀNG BÁN CHẠY NHẤT", "Chưa có dữ liệu");
+                SweetLandTheme.StrawberryPastel, "MẶT HÀNG BÁN CHẠY NHẤT", "Chưa có dữ liệu");
+            lblBestSellerTitle.ForeColor = SweetLandTheme.CacaoDark;
+            lblBestSeller.ForeColor = SweetLandTheme.CacaoDark;
             lblBestSeller.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+
+            // dgvDailyOrders
+            dgvDailyOrders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvDailyOrders.Dock = DockStyle.Fill;
 
             // FormQuickReport
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = SweetLandTheme.MilkCream;
             ClientSize = new Size(1034, 621);
+            Controls.Add(dgvDailyOrders);
             Controls.Add(tlpKpis);
             Controls.Add(panelFilter);
             Name = "FormQuickReport";
@@ -126,6 +136,7 @@ namespace MiniSupermarket.WinForms
             panelOrders.ResumeLayout(false);
             panelRevenue.ResumeLayout(false);
             panelBestSeller.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvDailyOrders).EndInit();
             ResumeLayout(false);
         }
 

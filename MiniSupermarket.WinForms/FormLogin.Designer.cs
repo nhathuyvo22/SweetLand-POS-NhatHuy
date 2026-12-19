@@ -51,8 +51,8 @@
             panelForm.SuspendLayout();
             SuspendLayout();
 
-            // panelBrand (Left 330px)
-            panelBrand.BackColor = Color.FromArgb(24, 30, 48);
+            // panelBrand (Left 330px) - Hồng phấn & Hồng dâu Sweet Land
+            panelBrand.BackColor = Color.FromArgb(253, 242, 245);
             panelBrand.Controls.Add(lblBrandFooter);
             panelBrand.Controls.Add(lblBrandSubtitle);
             panelBrand.Controls.Add(lblBrandTitle);
@@ -64,18 +64,18 @@
             panelBrand.TabIndex = 0;
 
             lblBrandIcon.AutoSize = false;
-            lblBrandIcon.Font = new Font("Segoe UI", 40F);
-            lblBrandIcon.ForeColor = Color.White;
-            lblBrandIcon.Location = new Point(20, 90);
+            lblBrandIcon.Font = new Font("Segoe UI", 42F);
+            lblBrandIcon.ForeColor = Color.FromArgb(74, 44, 42);
+            lblBrandIcon.Location = new Point(20, 86);
             lblBrandIcon.Name = "lblBrandIcon";
-            lblBrandIcon.Size = new Size(290, 75);
+            lblBrandIcon.Size = new Size(290, 78);
             lblBrandIcon.Text = "🍬";
             lblBrandIcon.TextAlign = ContentAlignment.MiddleCenter;
 
             lblBrandTitle.AutoSize = false;
-            lblBrandTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
-            lblBrandTitle.ForeColor = Color.White;
-            lblBrandTitle.Location = new Point(20, 175);
+            lblBrandTitle.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
+            lblBrandTitle.ForeColor = Color.FromArgb(74, 44, 42);
+            lblBrandTitle.Location = new Point(20, 174);
             lblBrandTitle.Name = "lblBrandTitle";
             lblBrandTitle.Size = new Size(290, 38);
             lblBrandTitle.Text = "SWEET LAND POS";
@@ -83,24 +83,25 @@
 
             lblBrandSubtitle.AutoSize = false;
             lblBrandSubtitle.Font = new Font("Segoe UI", 10.5F);
-            lblBrandSubtitle.ForeColor = Color.FromArgb(180, 195, 220);
+            lblBrandSubtitle.ForeColor = Color.FromArgb(124, 93, 90);
             lblBrandSubtitle.Location = new Point(25, 218);
             lblBrandSubtitle.Name = "lblBrandSubtitle";
             lblBrandSubtitle.Size = new Size(280, 48);
-            lblBrandSubtitle.Text = "Hệ thống Quản lý Bán lẻ\n& Kho hàng Siêu thị Mini";
+            lblBrandSubtitle.Text = "Bánh kẹo nhập khẩu cao cấp\nBán hàng & Quản lý Kho";
             lblBrandSubtitle.TextAlign = ContentAlignment.TopCenter;
 
             lblBrandFooter.AutoSize = false;
+            lblBrandFooter.BackColor = Color.FromArgb(244, 166, 184);
             lblBrandFooter.Dock = DockStyle.Bottom;
-            lblBrandFooter.Font = new Font("Segoe UI", 8.5F);
-            lblBrandFooter.ForeColor = Color.FromArgb(130, 145, 170);
-            lblBrandFooter.Height = 36;
+            lblBrandFooter.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblBrandFooter.ForeColor = Color.FromArgb(74, 44, 42);
+            lblBrandFooter.Height = 38;
             lblBrandFooter.Name = "lblBrandFooter";
             lblBrandFooter.Text = "Sweet Land • .NET 9.0 • MySQL EF Core";
             lblBrandFooter.TextAlign = ContentAlignment.MiddleCenter;
 
             // panelForm (Right)
-            panelForm.BackColor = Color.White;
+            panelForm.BackColor = Color.FromArgb(255, 253, 249);
             panelForm.Controls.Add(btgLogin);
             panelForm.Controls.Add(lblError);
             panelForm.Controls.Add(chkShowPassword);
@@ -118,14 +119,14 @@
 
             lblHeading.AutoSize = true;
             lblHeading.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
-            lblHeading.ForeColor = Color.FromArgb(24, 30, 48);
+            lblHeading.ForeColor = Color.FromArgb(74, 44, 42);
             lblHeading.Location = new Point(48, 42);
             lblHeading.Name = "lblHeading";
             lblHeading.Text = "ĐĂNG NHẬP";
 
             lblSubHeading.AutoSize = true;
             lblSubHeading.Font = new Font("Segoe UI", 9.5F);
-            lblSubHeading.ForeColor = Color.FromArgb(107, 114, 128);
+            lblSubHeading.ForeColor = Color.FromArgb(124, 93, 90);
             lblSubHeading.Location = new Point(50, 78);
             lblSubHeading.Name = "lblSubHeading";
             lblSubHeading.Text = "Vui lòng nhập tài khoản nhân viên để làm việc";
@@ -182,12 +183,12 @@
             lblError.Text = string.Empty;
             lblError.Visible = false;
 
-            btgLogin.BackColor = Color.FromArgb(41, 100, 180);
+            btgLogin.BackColor = Color.FromArgb(74, 44, 42);
             btgLogin.Cursor = Cursors.Hand;
             btgLogin.FlatAppearance.BorderSize = 0;
             btgLogin.FlatStyle = FlatStyle.Flat;
             btgLogin.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btgLogin.ForeColor = Color.White;
+            btgLogin.ForeColor = Color.FromArgb(255, 253, 249);
             btgLogin.Location = new Point(50, 322);
             btgLogin.Name = "btgLogin";
             btgLogin.Size = new Size(374, 42);

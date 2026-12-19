@@ -78,6 +78,37 @@ namespace MiniSupermarket.API.Controllers
             });
         }
 
+        // PUT: api/users/{id}
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> Update(int id, [FromBody] UpdateUserDto request)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null)
+            {
+                return NotFound(new { message = $"Không tìm thấy tài khoản ID = {id}." });
+            }
+
+            if (string.IsNullOrWhiteSpace(request.FullName) || string.IsNullOrWhiteSpace(request.Role))
+            {
+                return BadRequest(new { message = "Họ tên và vai trò không được để trống!" });
+            }
+
+            user.FullName = request.FullName.Trim();
+            user.Role = request.Role.Trim();
+
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                message = $"Đã cập nhật thông tin tài khoản '{user.Username}'.",
+                Id = user.UserId,
+                user.Username,
+                user.FullName,
+                user.Role,
+                user.IsActive
+            });
+        }
+
         // PUT: api/users/{id}/reset-password
         [HttpPut("{id:int}/reset-password")]
         public async Task<IActionResult> ResetPassword(int id, [FromBody] ResetPasswordDto? request)
@@ -89,7 +120,7 @@ namespace MiniSupermarket.API.Controllers
             }
 
             string newPassword = string.IsNullOrWhiteSpace(request?.NewPassword)
-                ? "SweetLand@123"
+                ? "123456"
                 : request.NewPassword;
 
             user.PasswordHash = _passwordHasher.HashPassword(user, newPassword);
@@ -130,6 +161,12 @@ namespace MiniSupermarket.API.Controllers
     {
         public string Username { get; set; } = string.Empty;
         public string Password { get; set; } = string.Empty;
+        public string FullName { get; set; } = string.Empty;
+        public string Role { get; set; } = "Cashier";
+    }
+
+    public class UpdateUserDto
+    {
         public string FullName { get; set; } = string.Empty;
         public string Role { get; set; } = "Cashier";
     }

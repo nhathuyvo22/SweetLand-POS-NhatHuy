@@ -51,7 +51,7 @@ namespace MiniSupermarket.API.Controllers
             try
             {
                 int totalItems = 0;
-                decimal finalAmount = 0m;
+                decimal subTotal = 0m;
                 var details = new List<OrderDetail>();
 
                 foreach (var item in request.Items)
@@ -77,7 +77,7 @@ namespace MiniSupermarket.API.Controllers
                     decimal unitPrice = product.SellingPrice;
                     decimal lineTotal = unitPrice * item.Quantity;
                     totalItems += item.Quantity;
-                    finalAmount += lineTotal;
+                    subTotal += lineTotal;
 
                     details.Add(new OrderDetail
                     {
@@ -88,11 +88,28 @@ namespace MiniSupermarket.API.Controllers
                     });
                 }
 
+                string? normalizedCode = string.IsNullOrWhiteSpace(request.DiscountCode)
+                    ? null
+                    : request.DiscountCode.Trim().ToUpperInvariant();
+
+                decimal discountAmount = normalizedCode switch
+                {
+                    "SWEET10" => Math.Round(subTotal * 0.10m, 0),
+                    "SWEET20K" => Math.Min(20000m, subTotal),
+                    "VIP50K" => Math.Min(50000m, subTotal),
+                    _ => 0m
+                };
+
+                decimal finalAmount = Math.Max(0m, subTotal - discountAmount);
                 int earnedPoints = (int)(finalAmount / 10000m);
                 if (!string.IsNullOrWhiteSpace(request.CustomerPhone))
                 {
                     customer.RewardPoints += earnedPoints;
                 }
+
+                string paymentMethod = string.IsNullOrWhiteSpace(request.PaymentMethod)
+                    ? "Tiền mặt"
+                    : request.PaymentMethod.Trim();
 
                 string orderCode = $"SL-{DateTime.Now:yyyyMMddHHmmss}-{Random.Shared.Next(100, 999)}";
                 var order = new Order
@@ -106,6 +123,9 @@ namespace MiniSupermarket.API.Controllers
                     TotalItems = totalItems,
                     FinalAmount = finalAmount,
                     RewardPoints = string.IsNullOrWhiteSpace(request.CustomerPhone) ? 0 : earnedPoints,
+                    PaymentMethod = paymentMethod,
+                    DiscountCode = discountAmount > 0 ? normalizedCode : null,
+                    DiscountAmount = discountAmount,
                     OrderDetails = details
                 };
 
@@ -118,7 +138,10 @@ namespace MiniSupermarket.API.Controllers
                     message = "Thanh toán thành công!",
                     orderCode = order.OrderCode,
                     totalItems = order.TotalItems,
+                    subTotal,
+                    discountAmount = order.DiscountAmount,
                     finalAmount = order.FinalAmount,
+                    paymentMethod = order.PaymentMethod,
                     earnedPoints = order.RewardPoints
                 });
             }
@@ -138,8 +161,10 @@ namespace MiniSupermarket.API.Controllers
             var nextDate = targetDate.AddDays(1);
 
             var ordersInDay = await _context.Orders
+                .Include(o => o.Customer)
                 .Where(o => o.CreatedDate >= targetDate && o.CreatedDate < nextDate)
                 .AsNoTracking()
+                .OrderByDescending(o => o.CreatedDate)
                 .ToListAsync();
 
             int totalOrders = ordersInDay.Count;
@@ -165,7 +190,18 @@ namespace MiniSupermarket.API.Controllers
                 totalRevenue,
                 bestSeller = bestSeller != null
                     ? $"{bestSeller.ProductName} ({bestSeller.TotalQty})"
-                    : "Chưa có dữ liệu"
+                    : "Chưa có dữ liệu",
+                orders = ordersInDay.Select(o => new
+                {
+                    o.OrderCode,
+                    CreatedTime = o.CreatedDate.ToString("HH:mm:ss"),
+                    o.CashierUsername,
+                    CustomerName = o.Customer != null ? o.Customer.CustomerName : "Khách vãng lai",
+                    o.PaymentMethod,
+                    o.TotalItems,
+                    o.DiscountAmount,
+                    o.FinalAmount
+                })
             });
         }
     }
@@ -174,6 +210,8 @@ namespace MiniSupermarket.API.Controllers
     {
         public string CashierUsername { get; set; } = string.Empty;
         public string? CustomerPhone { get; set; }
+        public string PaymentMethod { get; set; } = "Tiền mặt";
+        public string? DiscountCode { get; set; }
         public List<CheckoutItemDto> Items { get; set; } = new();
     }
 

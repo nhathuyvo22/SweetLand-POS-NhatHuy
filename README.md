@@ -93,9 +93,9 @@ Mini-SuperMarket-nguyenvonhathuy-2124110215/
 
 ### 1. Backend (`MiniSupermarket.API`)
 - **Xác thực JWT (`AuthController`):** Endpoint `POST /api/auth/login` kiểm tra tài khoản trong bảng `Users` bằng `PasswordHasher<User>` và cấp phát JWT Token (HS256, thời hạn 2 giờ). Một số tài khoản mẫu trong `HasData`:
-  - `admin` / `SweetLand@123` (Quyền `Admin`)
-  - `cashier01` / `SweetLand@123` (Quyền `Cashier`)
-  - `warehouse01` / `SweetLand@123` (Quyền `Warehouse`)
+  - `admin01` / `123456` (Quyền `Admin`)
+  - `cashier01` / `123456` (Quyền `Cashier`)
+  - `warehouse01` / `123456` (Quyền `Warehouse`)
 - **Bảo vệ & Phân quyền API (`[Authorize]`):**
   - `CategoriesController`: Yêu cầu đăng nhập; `POST`/`PUT`/`DELETE` và `admin-dashboard` chỉ dành cho `Admin`; `staff-pos` cho `Admin, Cashier`.
   - `CustomersController`: Cho phép `Admin, Cashier` xem/tìm kiếm (`GET`, `search`); chỉ `Admin` được phép thêm/sửa/xóa (`POST`, `PUT`, `DELETE`).

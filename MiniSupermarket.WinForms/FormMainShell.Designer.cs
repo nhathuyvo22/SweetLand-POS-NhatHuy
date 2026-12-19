@@ -50,8 +50,8 @@ namespace MiniSupermarket.WinForms
             panelTopHeader.SuspendLayout();
             SuspendLayout();
 
-            // panelSidebar
-            panelSidebar.BackColor = Color.FromArgb(24, 30, 48);
+            // panelSidebar - Hồng phấn nhạt #FDF2F5
+            panelSidebar.BackColor = Color.FromArgb(253, 242, 245);
             panelSidebar.Dock = DockStyle.Left;
             panelSidebar.Location = new Point(0, 0);
             panelSidebar.Name = "panelSidebar";
@@ -59,14 +59,15 @@ namespace MiniSupermarket.WinForms
             panelSidebar.TabIndex = 0;
 
             // lblLogo
+            lblLogo.BackColor = Color.FromArgb(244, 166, 184);
             lblLogo.Dock = DockStyle.Top;
             lblLogo.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblLogo.ForeColor = Color.White;
+            lblLogo.ForeColor = Color.FromArgb(74, 44, 42);
             lblLogo.Location = new Point(0, 0);
             lblLogo.Name = "lblLogo";
             lblLogo.Size = new Size(230, 60);
             lblLogo.TabIndex = 0;
-            lblLogo.Text = "🛒 MiniMart POS";
+            lblLogo.Text = "🍬 Sweet Land";
             lblLogo.TextAlign = ContentAlignment.MiddleCenter;
 
             // Helper setup for sidebar buttons
@@ -78,24 +79,26 @@ namespace MiniSupermarket.WinForms
             ConfigureSidebarButton(btnUserManage, "btnUserManage", "🛡  Quản trị Tài khoản", 6, btnUserManage_Click);
 
             // panelUserFooter
-            panelUserFooter.BackColor = Color.FromArgb(18, 23, 38);
+            panelUserFooter.BackColor = Color.FromArgb(253, 242, 245);
             panelUserFooter.Controls.Add(btnLogout);
             panelUserFooter.Dock = DockStyle.Bottom;
             panelUserFooter.Location = new Point(0, 621);
             panelUserFooter.Name = "panelUserFooter";
+            panelUserFooter.Padding = new Padding(12, 8, 12, 12);
             panelUserFooter.Size = new Size(230, 60);
             panelUserFooter.TabIndex = 7;
 
             // btnLogout
-            btnLogout.BackColor = Color.FromArgb(192, 57, 43);
+            btnLogout.BackColor = Color.FromArgb(220, 38, 38);
+            btnLogout.Cursor = Cursors.Hand;
             btnLogout.Dock = DockStyle.Fill;
             btnLogout.FlatAppearance.BorderSize = 0;
             btnLogout.FlatStyle = FlatStyle.Flat;
-            btnLogout.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnLogout.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(0, 0);
+            btnLogout.Location = new Point(12, 8);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(230, 60);
+            btnLogout.Size = new Size(206, 40);
             btnLogout.TabIndex = 0;
             btnLogout.Text = "🚪  Đăng xuất";
             btnLogout.UseVisualStyleBackColor = false;
@@ -111,8 +114,8 @@ namespace MiniSupermarket.WinForms
             panelSidebar.Controls.Add(lblLogo);
             panelSidebar.Controls.Add(panelUserFooter);
 
-            // panelTopHeader
-            panelTopHeader.BackColor = Color.White;
+            // panelTopHeader - Trắng ngà #FFFDF9
+            panelTopHeader.BackColor = Color.FromArgb(255, 253, 249);
             panelTopHeader.Controls.Add(lblUserInfo);
             panelTopHeader.Controls.Add(lblTitle);
             panelTopHeader.Dock = DockStyle.Top;
@@ -124,19 +127,20 @@ namespace MiniSupermarket.WinForms
             // lblTitle
             lblTitle.Dock = DockStyle.Left;
             lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.FromArgb(24, 30, 48);
+            lblTitle.ForeColor = Color.FromArgb(74, 44, 42);
             lblTitle.Location = new Point(0, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Padding = new Padding(16, 0, 0, 0);
-            lblTitle.Size = new Size(600, 60);
+            lblTitle.Size = new Size(650, 60);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "BÀN LÀM VIỆC HỆ THỐNG";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitle.UseMnemonic = false;
 
             // lblUserInfo
             lblUserInfo.Dock = DockStyle.Right;
-            lblUserInfo.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lblUserInfo.ForeColor = Color.FromArgb(75, 85, 99);
+            lblUserInfo.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblUserInfo.ForeColor = Color.FromArgb(124, 93, 90);
             lblUserInfo.Location = new Point(634, 0);
             lblUserInfo.Name = "lblUserInfo";
             lblUserInfo.Padding = new Padding(0, 0, 16, 0);
@@ -145,8 +149,8 @@ namespace MiniSupermarket.WinForms
             lblUserInfo.Text = "Xin chào: ...";
             lblUserInfo.TextAlign = ContentAlignment.MiddleRight;
 
-            // panelMainContent
-            panelMainContent.BackColor = Color.FromArgb(244, 245, 247);
+            // panelMainContent - Kem sữa #FAF4EE
+            panelMainContent.BackColor = Color.FromArgb(250, 244, 238);
             panelMainContent.Dock = DockStyle.Fill;
             panelMainContent.Location = new Point(230, 60);
             panelMainContent.Name = "panelMainContent";
@@ -163,7 +167,7 @@ namespace MiniSupermarket.WinForms
             MinimumSize = new Size(1024, 600);
             Name = "FormMainShell";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Hệ thống Quản lý Bán lẻ & Tồn kho Siêu thị Mini";
+            Text = "Sweet Land POS - Quản lý Bán hàng & Kho Bánh kẹo Nhập khẩu";
             Load += FormMainShell_Load;
 
             panelSidebar.ResumeLayout(false);
@@ -174,16 +178,17 @@ namespace MiniSupermarket.WinForms
 
         private static void ConfigureSidebarButton(Button btn, string name, string text, int tabIndex, EventHandler onClick)
         {
-            btn.BackColor = Color.FromArgb(24, 30, 48);
+            btn.BackColor = Color.FromArgb(253, 242, 245);
             btn.Cursor = Cursors.Hand;
             btn.Dock = DockStyle.Top;
             btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(248, 214, 224);
             btn.FlatStyle = FlatStyle.Flat;
             btn.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
-            btn.ForeColor = Color.White;
+            btn.ForeColor = Color.FromArgb(74, 44, 42);
             btn.Name = name;
             btn.Padding = new Padding(16, 0, 0, 0);
-            btn.Size = new Size(230, 45);
+            btn.Size = new Size(230, 46);
             btn.TabIndex = tabIndex;
             btn.Text = text;
             btn.TextAlign = ContentAlignment.MiddleLeft;

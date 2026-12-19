@@ -58,10 +58,14 @@ namespace MiniSupermarket.WinForms
             {
                 if (ctrl is Button btn && btn != btnLogout)
                 {
-                    btn.BackColor = Color.FromArgb(24, 30, 48);
+                    btn.BackColor = SweetLandTheme.BlushLight;
+                    btn.ForeColor = SweetLandTheme.CacaoDark;
+                    btn.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular);
                 }
             }
-            activeButton.BackColor = Color.FromArgb(41, 100, 180);
+            activeButton.BackColor = SweetLandTheme.StrawberryPastel;
+            activeButton.ForeColor = SweetLandTheme.CacaoDark;
+            activeButton.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
         }
 
         /// <summary>
@@ -83,8 +87,8 @@ namespace MiniSupermarket.WinForms
                 case "CASHIER":
                     btnPOS.Visible = true;
                     btnCustomer.Visible = true;
+                    btnProduct.Visible = true; // Thu ngân mở ở chế độ chỉ xem để tra cứu giá, tồn kho, xuất xứ, HSD
                     btnCategory.Visible = false;
-                    btnProduct.Visible = false;
                     btnReports.Visible = false;
                     btnUserManage.Visible = false;
                     break;
@@ -151,7 +155,9 @@ namespace MiniSupermarket.WinForms
 
         private void btnProduct_Click(object? sender, EventArgs e)
         {
-            if (SessionManager.CurrentRole != "Admin" && SessionManager.CurrentRole != "Warehouse")
+            if (SessionManager.CurrentRole != "Admin" &&
+                SessionManager.CurrentRole != "Warehouse" &&
+                SessionManager.CurrentRole != "Cashier")
             {
                 MessageBox.Show("Bạn không có quyền truy cập Quản lý Sản phẩm!", "Từ chối",
                     MessageBoxButtons.OK, MessageBoxIcon.Stop);

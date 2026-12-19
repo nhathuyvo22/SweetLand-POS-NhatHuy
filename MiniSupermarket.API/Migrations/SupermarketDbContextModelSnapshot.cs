@@ -339,6 +339,16 @@ namespace MiniSupermarket.API.Migrations
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("DiscountAmount")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0m);
+
+                    b.Property<string>("DiscountCode")
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
                     b.Property<decimal>("FinalAmount")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -347,6 +357,13 @@ namespace MiniSupermarket.API.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
+
+                    b.Property<string>("PaymentMethod")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)")
+                        .HasDefaultValue("Tiền mặt");
 
                     b.Property<int>("RewardPoints")
                         .ValueGeneratedOnAdd()
@@ -372,8 +389,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 1,
+                            DiscountAmount = 0m,
                             FinalAmount = 85000m,
                             OrderCode = "SL-20261212-001",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 1
                         },
@@ -383,8 +402,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier02",
                             CreatedDate = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 2,
+                            DiscountAmount = 0m,
                             FinalAmount = 70000m,
                             OrderCode = "SL-20261212-002",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 2
                         },
@@ -394,8 +415,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier03",
                             CreatedDate = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 3,
+                            DiscountAmount = 0m,
                             FinalAmount = 216000m,
                             OrderCode = "SL-20261212-003",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 3
                         },
@@ -405,8 +428,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier04",
                             CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
+                            DiscountAmount = 0m,
                             FinalAmount = 59000m,
                             OrderCode = "SL-20261212-004",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 1
                         },
@@ -416,8 +441,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier05",
                             CreatedDate = new DateTime(2026, 12, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 5,
+                            DiscountAmount = 0m,
                             FinalAmount = 50000m,
                             OrderCode = "SL-20261212-005",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 2
                         },
@@ -427,8 +454,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier06",
                             CreatedDate = new DateTime(2026, 12, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 6,
+                            DiscountAmount = 0m,
                             FinalAmount = 165000m,
                             OrderCode = "SL-20261212-006",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 3
                         },
@@ -438,8 +467,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier07",
                             CreatedDate = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 7,
+                            DiscountAmount = 0m,
                             FinalAmount = 30000m,
                             OrderCode = "SL-20261212-007",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 1
                         },
@@ -449,8 +480,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier08",
                             CreatedDate = new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 8,
+                            DiscountAmount = 0m,
                             FinalAmount = 98000m,
                             OrderCode = "SL-20261212-008",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 2
                         },
@@ -460,8 +493,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier01",
                             CreatedDate = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 9,
+                            DiscountAmount = 0m,
                             FinalAmount = 117000m,
                             OrderCode = "SL-20261212-009",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 3
                         },
@@ -471,8 +506,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier02",
                             CreatedDate = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 10,
+                            DiscountAmount = 0m,
                             FinalAmount = 45000m,
                             OrderCode = "SL-20261212-010",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 1
                         },
@@ -482,8 +519,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier03",
                             CreatedDate = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 11,
+                            DiscountAmount = 0m,
                             FinalAmount = 70000m,
                             OrderCode = "SL-20261212-011",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 2
                         },
@@ -493,8 +532,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier04",
                             CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 12,
+                            DiscountAmount = 0m,
                             FinalAmount = 66000m,
                             OrderCode = "SL-20261212-012",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 3
                         },
@@ -504,8 +545,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier05",
                             CreatedDate = new DateTime(2026, 11, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 13,
+                            DiscountAmount = 0m,
                             FinalAmount = 65000m,
                             OrderCode = "SL-20261212-013",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 1
                         },
@@ -515,8 +558,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier06",
                             CreatedDate = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 14,
+                            DiscountAmount = 0m,
                             FinalAmount = 84000m,
                             OrderCode = "SL-20261212-014",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 2
                         },
@@ -526,8 +571,10 @@ namespace MiniSupermarket.API.Migrations
                             CashierUsername = "cashier07",
                             CreatedDate = new DateTime(2026, 11, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 15,
+                            DiscountAmount = 0m,
                             FinalAmount = 207000m,
                             OrderCode = "SL-20261212-015",
+                            PaymentMethod = "Tiền mặt",
                             RewardPoints = 0,
                             TotalItems = 3
                         });
@@ -724,6 +771,14 @@ namespace MiniSupermarket.API.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<DateTime?>("ExpiryDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
                     b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -757,6 +812,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000001",
                             CategoryId = 1,
                             CostPrice = 65000m,
+                            ExpiryDate = new DateTime(2027, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Châu Âu",
                             ProductName = "Bánh quy bơ Danish",
                             SellingPrice = 85000m,
                             StockQuantity = 50,
@@ -768,6 +825,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000002",
                             CategoryId = 8,
                             CostPrice = 25000m,
+                            ExpiryDate = new DateTime(2027, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Mỹ",
                             ProductName = "Bánh quy socola Oreo",
                             SellingPrice = 35000m,
                             StockQuantity = 80,
@@ -779,6 +838,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000003",
                             CategoryId = 15,
                             CostPrice = 55000m,
+                            ExpiryDate = new DateTime(2027, 8, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Châu Âu",
                             ProductName = "Bánh quy nhân kem Lotus",
                             SellingPrice = 72000m,
                             StockQuantity = 40,
@@ -790,9 +851,11 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000004",
                             CategoryId = 9,
                             CostPrice = 45000m,
+                            ExpiryDate = new DateTime(2027, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Mỹ",
                             ProductName = "Chocolate đen Hershey",
                             SellingPrice = 59000m,
-                            StockQuantity = 35,
+                            StockQuantity = 8,
                             Unit = "Thanh"
                         },
                         new
@@ -801,6 +864,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000005",
                             CategoryId = 10,
                             CostPrice = 18000m,
+                            ExpiryDate = new DateTime(2027, 11, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Nhật Bản",
                             ProductName = "Chocolate sữa KitKat",
                             SellingPrice = 25000m,
                             StockQuantity = 100,
@@ -812,6 +877,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000006",
                             CategoryId = 5,
                             CostPrice = 42000m,
+                            ExpiryDate = new DateTime(2027, 7, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Châu Âu",
                             ProductName = "Kẹo dẻo Haribo Goldbears",
                             SellingPrice = 55000m,
                             StockQuantity = 60,
@@ -823,6 +890,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000007",
                             CategoryId = 11,
                             CostPrice = 22000m,
+                            ExpiryDate = new DateTime(2027, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Châu Âu",
                             ProductName = "Kẹo trái cây Alpenliebe",
                             SellingPrice = 30000m,
                             StockQuantity = 70,
@@ -834,6 +903,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000008",
                             CategoryId = 3,
                             CostPrice = 35000m,
+                            ExpiryDate = new DateTime(2027, 6, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Mỹ",
                             ProductName = "Snack khoai tây Pringles",
                             SellingPrice = 49000m,
                             StockQuantity = 45,
@@ -845,6 +916,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000009",
                             CategoryId = 12,
                             CostPrice = 28000m,
+                            ExpiryDate = new DateTime(2027, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Hàn Quốc",
                             ProductName = "Snack rong biển Tao Kae Noi",
                             SellingPrice = 39000m,
                             StockQuantity = 55,
@@ -856,6 +929,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000010",
                             CategoryId = 4,
                             CostPrice = 32000m,
+                            ExpiryDate = new DateTime(2027, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Châu Âu",
                             ProductName = "Bánh wafer Loacker",
                             SellingPrice = 45000m,
                             StockQuantity = 65,
@@ -867,6 +942,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000011",
                             CategoryId = 13,
                             CostPrice = 26000m,
+                            ExpiryDate = new DateTime(2027, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Hàn Quốc",
                             ProductName = "Bánh gạo Orion",
                             SellingPrice = 35000m,
                             StockQuantity = 50,
@@ -878,6 +955,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000012",
                             CategoryId = 14,
                             CostPrice = 15000m,
+                            ExpiryDate = new DateTime(2027, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Nhật Bản",
                             ProductName = "Kẹo bạc hà Mentos",
                             SellingPrice = 22000m,
                             StockQuantity = 90,
@@ -889,6 +968,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000013",
                             CategoryId = 7,
                             CostPrice = 48000m,
+                            ExpiryDate = new DateTime(2027, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Châu Âu",
                             ProductName = "Bánh quy bơ LU",
                             SellingPrice = 65000m,
                             StockQuantity = 40,
@@ -900,9 +981,11 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000014",
                             CategoryId = 5,
                             CostPrice = 30000m,
+                            ExpiryDate = new DateTime(2027, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Nhật Bản",
                             ProductName = "Marshmallow vị dâu",
                             SellingPrice = 42000m,
-                            StockQuantity = 35,
+                            StockQuantity = 6,
                             Unit = "Gói"
                         },
                         new
@@ -911,6 +994,8 @@ namespace MiniSupermarket.API.Migrations
                             Barcode = "SL000015",
                             CategoryId = 16,
                             CostPrice = 52000m,
+                            ExpiryDate = new DateTime(2027, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Origin = "Mỹ",
                             ProductName = "Ngũ cốc ăn vặt Kellogg's",
                             SellingPrice = 69000m,
                             StockQuantity = 30,
@@ -964,16 +1049,16 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 1,
                             FullName = "Admin Sweet Land",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEM/uzgapRdpNhgha4g42XCSoMu0EyrMvFClJpJMYNy9L5q1Y8nb/I7m5TZrRSnY3PA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECw7HxQyqIrw/UvLDfS7SuhX0TnBSdAvAz6uAZsblxiUxe/6OOHLq78165YnvReFyg==",
                             Role = "Admin",
-                            Username = "admin"
+                            Username = "admin01"
                         },
                         new
                         {
                             UserId = 2,
                             FullName = "Nguyễn Văn An",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAENRddZLagKTm2DsSGjdgPFicP+aljRwDkpn2iUXDehY9bZcfuWetrXaKOScTXKBoow==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAJeTdRE0Dj37Y3bbhDb8z2kxdZDXYjOZmVSE8W6Or+SuNHV3fuXmTeoi7yUbTLIsg==",
                             Role = "Cashier",
                             Username = "cashier01"
                         },
@@ -982,7 +1067,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 3,
                             FullName = "Trần Thị Bình",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEHBJCqDWwCrqWTesS+TyenL6dqfbb7OK+Pc0Mjo86Y6oqXKxAubQc+RDdnyF8NxubQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEGNEeDh5agYZSdLDUIji6B0gygAAvwZepStXKSFpC9rBIJ4Xq26W9Z8XweP1JDQGxA==",
                             Role = "Cashier",
                             Username = "cashier02"
                         },
@@ -991,7 +1076,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 4,
                             FullName = "Lê Hoàng Nam",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEJyvUcD2Ci+aei04Ejf8PN90ynisajPVx1seqXPKZG3DFTo3yzwpGe1QoWssaAYTFg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEP1Ob84i2u1tzLKxVs8EjvYOPkuzWK2cO/7QFeztp2h9R9hIX5YFbtXpTVyVc3Bp8g==",
                             Role = "Cashier",
                             Username = "cashier03"
                         },
@@ -1000,7 +1085,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 5,
                             FullName = "Phạm Minh Anh",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEE5oCHHEMApUnUK8/mTA7YtUe1FPJkDBe2WuKhl/9lgjIATZV69JJtXqAkWnzOKhkQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDYjzBqC22zJCTrnzOJbmpT/xW0AapywEvKv/TWmDD8k37VCrm+roycQ92mfg38j/w==",
                             Role = "Cashier",
                             Username = "cashier04"
                         },
@@ -1009,7 +1094,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 6,
                             FullName = "Võ Thanh Tùng",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEJ8ppvwmISvNSJBL5zPKIqZeH73iPOPwdnCJwg4pDwRsKQr3uM16ziLoj+25Gaf33Q==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEUVQ73XFOiYYYNowEXakSjnWAMBHfxJQsaqOdkb2qoTAiHIiCImrB8U7yqMm/XYfg==",
                             Role = "Cashier",
                             Username = "cashier05"
                         },
@@ -1018,7 +1103,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 7,
                             FullName = "Đặng Ngọc Mai",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEFEDeZI23e+2GVrNj2mYAmhSQSFVYkv4vvGE+FQ+kMgiEBgoeTn98dxQG7+bMp47Uw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBXY5UDqg8XUCl9PI2A8sQFKozG67eeAC9Ls+19D1Yrq80b9/qCSkfxyZ1bnOXfzsw==",
                             Role = "Cashier",
                             Username = "cashier06"
                         },
@@ -1027,7 +1112,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 8,
                             FullName = "Bùi Quốc Huy",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEDrvVQ+Z2qkYj9yFSoF9kd9XJoKSI8jJblHjPVCi1UFzsRCyKStVIDUQIVGtcAayCw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJqXJy/jEW4LysZo9T1mnoMeV8w1DoGnGEfW9Qe1F5rsPIBDNoH2jpFTWv6nmssgiw==",
                             Role = "Cashier",
                             Username = "cashier07"
                         },
@@ -1036,7 +1121,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 9,
                             FullName = "Hoàng Thu Hà",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPdvYdeT6GNE3sWxcQgcoBLywWxr7ymlTd7oje0jabgQiyaxKpUDATn6hK7zCleHWw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECzN306XCdy7Z0+Q1vLegrM/AU9po2CSaZTGL2w1gAOukUe8nlk+LPBQMovZ9D8xqQ==",
                             Role = "Cashier",
                             Username = "cashier08"
                         },
@@ -1045,7 +1130,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 10,
                             FullName = "Nguyễn Thành Đạt",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEB/kato9hfyCtifOX3N3j39liHSVM2iyKrKTR7dCL4Lmworzq9QPpXjiNEJ/b1nd0w==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEBWkYgPrVufWowClidTTM1c5irT4AE4/ywHT4gVa0HTygCwhjjBlB/2rN9kVh4RFkg==",
                             Role = "Warehouse",
                             Username = "warehouse01"
                         },
@@ -1054,7 +1139,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 11,
                             FullName = "Trần Quốc Bảo",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEJepfS+lZYhKqbbiCYw+ce+plRyEihh/AwSsBOWMTLj9AbwEapX/N2JDqWlRaYq69Q==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECoxC1F2GS4dBQYLBcibQeW913oxjrlRrY8Zrtl1EfkzifP2Aqyc9TwtWHjYQq2V+w==",
                             Role = "Warehouse",
                             Username = "warehouse02"
                         },
@@ -1063,7 +1148,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 12,
                             FullName = "Lê Thị Ngọc",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEJVjOCTXeQqYiUpUYCXLt0yVHJ9mcE8hEf3Qvru6OAdtCRQXcbObQDhELsGF9VCvkA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEA6wpSXp3gONWpGub97K64ypkq2jYLEe9a+LQ/RXHgLR2NGKBU4HpTWXTiXOiX5HxQ==",
                             Role = "Warehouse",
                             Username = "warehouse03"
                         },
@@ -1072,7 +1157,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 13,
                             FullName = "Phạm Văn Long",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEJ0tZPnT9CVWv3abIgPaNYVRnXp3B+asYLnJBB61MjgCfEyfVbxDE+m7QpZJNoQAoQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOffVDVapZIBzWZmB50PpFI+FvP0lY84yddfS3Ao8M2Oso+W1Th4g8SgFEz3mA8wSw==",
                             Role = "Warehouse",
                             Username = "warehouse04"
                         },
@@ -1081,7 +1166,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 14,
                             FullName = "Đỗ Minh Khang",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEP7duGHOq96uKp0udFaSEVOKsZbfzOH52rVYUtKQtMxtuvnmY3729NxZ+Vvjv09VIA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPO4MND+E/Y7KCBuznymVl4rZc3WwRQICBLETDda6dV4kL0QN/M7k6aWe9sJbpixxg==",
                             Role = "Warehouse",
                             Username = "warehouse05"
                         },
@@ -1090,7 +1175,7 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 15,
                             FullName = "Trần Minh Tuấn",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEMLbiHP8Ah9ZCgB3OdKPwTBlypgEhGxbYHVSLlx91L9NWZTICVAGSn+mk//9aeKYgA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEF3Dgt3hGJtr4YZZZKF2Vl2tVc/78NZSQHPrn6ZNx8nhTQXcn+gsQLO5iRxT85hp8g==",
                             Role = "Admin",
                             Username = "admin02"
                         });

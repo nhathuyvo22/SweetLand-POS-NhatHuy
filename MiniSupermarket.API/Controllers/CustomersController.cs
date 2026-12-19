@@ -63,7 +63,7 @@ namespace MiniSupermarket.API.Controllers
 
         // POST: api/customers
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cashier")]
         public async Task<IActionResult> Create(Customer customer)
         {
             // Kiểm tra số điện thoại đã tồn tại
@@ -78,6 +78,13 @@ namespace MiniSupermarket.API.Controllers
 
             customer.CustomerId = 0;
 
+            // Thu ngân tạo thẻ mới không được tự ý gán điểm hoặc nâng hạng
+            if (!User.IsInRole("Admin"))
+            {
+                customer.RewardPoints = 0;
+                customer.MembershipRank = "Chuẩn";
+            }
+
             _context.Customers.Add(customer);
             await _context.SaveChangesAsync();
 
@@ -90,7 +97,7 @@ namespace MiniSupermarket.API.Controllers
 
         // PUT: api/customers/1
         [HttpPut("{id:int}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cashier")]
         public async Task<IActionResult> Update(int id, Customer updatedCustomer)
         {
             var customer = await _context.Customers.FindAsync(id);
@@ -115,8 +122,13 @@ namespace MiniSupermarket.API.Controllers
             customer.CustomerName = updatedCustomer.CustomerName;
             customer.PhoneNumber = updatedCustomer.PhoneNumber;
             customer.Address = updatedCustomer.Address;
-            customer.RewardPoints = updatedCustomer.RewardPoints;
-            customer.MembershipRank = updatedCustomer.MembershipRank;
+
+            // Chỉ Admin mới được phép sửa tay điểm tích lũy và hạng thành viên
+            if (User.IsInRole("Admin"))
+            {
+                customer.RewardPoints = updatedCustomer.RewardPoints;
+                customer.MembershipRank = updatedCustomer.MembershipRank;
+            }
 
             await _context.SaveChangesAsync();
 

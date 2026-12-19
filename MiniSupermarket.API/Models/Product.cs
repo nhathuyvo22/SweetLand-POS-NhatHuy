@@ -49,6 +49,13 @@ namespace MiniSupermarket.API.Models
         [StringLength(20)]
         public string Unit { get; set; } = string.Empty;
 
+        // Xuất xứ sản phẩm nhập khẩu (Nhật Bản, Hàn Quốc, Mỹ, Châu Âu...)
+        [StringLength(50)]
+        public string Origin { get; set; } = "Nhập khẩu";
+
+        // Hạn sử dụng của lô hàng hiện tại
+        public DateTime? ExpiryDate { get; set; }
+
         // Thông tin danh mục chứa sản phẩm
         [ForeignKey(nameof(CategoryId))]
         public Category? Category { get; set; }

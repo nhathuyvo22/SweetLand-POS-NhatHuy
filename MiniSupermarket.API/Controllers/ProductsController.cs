@@ -45,7 +45,9 @@ namespace MiniSupermarket.API.Controllers
                     p.CostPrice,
                     p.SellingPrice,
                     p.StockQuantity,
-                    p.Unit
+                    p.Unit,
+                    p.Origin,
+                    p.ExpiryDate
                 })
                 .ToListAsync();
 
@@ -71,7 +73,9 @@ namespace MiniSupermarket.API.Controllers
                     p.CostPrice,
                     p.SellingPrice,
                     p.StockQuantity,
-                    p.Unit
+                    p.Unit,
+                    p.Origin,
+                    p.ExpiryDate
                 })
                 .FirstOrDefaultAsync();
 
@@ -95,7 +99,10 @@ namespace MiniSupermarket.API.Controllers
 
             if (!string.IsNullOrWhiteSpace(keyword))
             {
-                query = query.Where(p => p.Barcode.Contains(keyword) || p.ProductName.Contains(keyword));
+                query = query.Where(p =>
+                    p.Barcode.Contains(keyword) ||
+                    p.ProductName.Contains(keyword) ||
+                    p.Origin.Contains(keyword));
             }
 
             if (categoryId.HasValue && categoryId.Value > 0)
@@ -115,7 +122,9 @@ namespace MiniSupermarket.API.Controllers
                     p.CostPrice,
                     p.SellingPrice,
                     p.StockQuantity,
-                    p.Unit
+                    p.Unit,
+                    p.Origin,
+                    p.ExpiryDate
                 })
                 .ToListAsync();
 
@@ -181,6 +190,8 @@ namespace MiniSupermarket.API.Controllers
             existing.SellingPrice = updatedProduct.SellingPrice;
             existing.StockQuantity = updatedProduct.StockQuantity;
             existing.Unit = updatedProduct.Unit;
+            existing.Origin = updatedProduct.Origin;
+            existing.ExpiryDate = updatedProduct.ExpiryDate;
 
             await _context.SaveChangesAsync();
             return NoContent();
