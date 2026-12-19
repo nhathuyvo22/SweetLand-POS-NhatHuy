@@ -5,6 +5,7 @@
 > - **Buổi 1:** Xây dựng RESTful Web API & Kết nối WinForms Client (CRUD)
 > - **Buổi 2:** Bảo mật & Phân quyền JWT
 > - **Buổi 3:** Tích hợp CSDL quan hệ (MySQL) và Entity Framework Core Code-First, Migrations & phân hệ Customers
+> - **Buổi 4:** Thiết kế kiến trúc WinForms Single-Form Shell (`FormMainShell`), nhúng Form động & Điều hướng phân quyền RBAC (`Admin / Cashier / Warehouse`)
 
 ---
 
@@ -33,7 +34,10 @@ Mini-SuperMarket-nguyenvonhathuy-2124110215/
 │   ├── Controllers/
 │   │   ├── AuthController.cs           # API đăng nhập & cấp phát JWT Token
 │   │   ├── CategoriesController.cs     # API CRUD & Tìm kiếm Nhóm hàng (EF Core)
-│   │   └── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT (EF Core)
+│   │   ├── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT (EF Core)
+│   │   ├── OrdersController.cs         # API Thanh toán POS (Checkout) & Báo cáo nhanh
+│   │   ├── ProductsController.cs       # API CRUD, Tìm kiếm & Tra cứu Barcode Sản phẩm
+│   │   └── UsersController.cs          # API Quản trị tài khoản & Phân quyền (Admin)
 │   ├── Data/
 │   │   └── SupermarketDbContext.cs     # DbContext quản lý 6 bảng & HasData (90 bản ghi mẫu)
 │   ├── Migrations/                     # Lịch sử EF Core Migrations (Initial -> SyncSeedData)
@@ -51,7 +55,12 @@ Mini-SuperMarket-nguyenvonhathuy-2124110215/
 │   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search)
 │   ├── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
 │   ├── FormLogin.cs                    # Giao diện Đăng nhập hệ thống
-│   └── SessionManager.cs               # Lưu trữ JwtToken & CurrentRole dùng chung
+│   ├── FormMainShell.cs                # Khung giao diện chính Single-Form Shell (Sidebar + Header + Workspace)
+│   ├── FormPOS.cs                      # Giao diện Quầy bán hàng & Thu ngân (POS)
+│   ├── FormProductManagement.cs        # Giao diện Quản lý Sản phẩm & Kho hàng
+│   ├── FormQuickReport.cs              # Giao diện Báo cáo Doanh thu nhanh (Admin)
+│   ├── FormUserManagement.cs           # Giao diện Quản trị Tài khoản & Phân quyền (Admin)
+│   └── SessionManager.cs               # Lưu trữ JwtToken, CurrentUsername, CurrentRole & ApiClientService
 │
 └── README.md                           # Tài liệu mô tả dự án
 ```
@@ -117,3 +126,25 @@ Mini-SuperMarket-nguyenvonhathuy-2124110215/
 ### 2. Backend & WinForms Client
 - **`CategoriesController` & `CustomersController`:** Truy vấn bất đồng bộ (`async/await`) trực tiếp với MySQL qua `SupermarketDbContext` (`AsNoTracking()`, `ToListAsync()`, `FindAsync()`, `SaveChangesAsync()`, `AnyAsync()`).
 - **`FormCategoryManagement` & `FormCustomerManagement`:** Dữ liệu thêm/sửa/xóa trên WinForms được lưu bền vững vào MySQL và giữ nguyên sau khi tắt mở lại ứng dụng.
+
+---
+
+## 🧩 Buổi 4: Kiến trúc WinForms Single-Form Shell & Phân quyền RBAC
+
+### 1. Kiến trúc `FormMainShell` (Single-Form Architecture)
+- **Bố cục chuẩn:** `panelSidebar` bên trái (230px), `panelTopHeader` phía trên (`lblTitle` & `lblUserInfo`), `panelMainContent` ở trung tâm (`Dock = Fill`), `panelUserFooter` (`btnLogout`).
+- **Nhúng Form con động (`OpenChildForm`):** Đóng form cũ (`_activeForm.Close()`), thiết lập `TopLevel = false`, `FormBorderStyle = None`, `Dock = Fill`, đồng bộ tiêu đề và làm nổi bật nút đang chọn (`HighlightActiveButton`).
+- **Danh sách Form con động:**
+  - `FormPOS`: Quét mã vạch, giỏ hàng, tra cứu khách hàng tích điểm, tính tiền thừa, thanh toán `POST /api/orders/checkout`.
+  - `FormProductManagement`: Quản lý sản phẩm & tồn kho, lọc theo danh mục, tìm theo mã vạch.
+  - `FormCategoryManagement`: Quản lý nhóm hàng hóa.
+  - `FormCustomerManagement`: Quản lý khách hàng thân thiết.
+  - `FormQuickReport`: Báo cáo doanh thu nhanh theo ngày (Tổng hóa đơn, Doanh thu, Mặt hàng bán chạy nhất) kèm bảo vệ phân quyền 2 lớp.
+  - `FormUserManagement`: Tạo tài khoản, đặt lại mật khẩu và khóa/mở khóa tài khoản.
+
+### 2. Bảng phân quyền 3 vai trò (`Admin / Cashier / Warehouse`)
+| Vai trò | Form mở mặc định | Các màn hình được phép truy cập | Quyền hạn bị chặn |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `FormCategoryManagement` | Toàn bộ 6 màn hình (`POS`, `Category`, `Product`, `Customer`, `QuickReport`, `UserManage`) | Không bị chặn (Toàn quyền) |
+| **Cashier** | `FormPOS` | `FormPOS`, `FormCustomerManagement` | Quản lý kho, Danh mục, Sản phẩm, Báo cáo doanh thu, Quản trị tài khoản |
+| **Warehouse** | `FormProductManagement` | `FormProductManagement`, `FormCategoryManagement` | Bán hàng POS, Khách hàng, Báo cáo doanh thu, Quản trị tài khoản |

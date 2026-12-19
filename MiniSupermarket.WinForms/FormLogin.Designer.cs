@@ -2,15 +2,24 @@
 {
     partial class FormLogin
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer components = null!;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        private Panel panelBrand = null!;
+        private Label lblBrandIcon = null!;
+        private Label lblBrandTitle = null!;
+        private Label lblBrandSubtitle = null!;
+        private Label lblBrandFooter = null!;
+        private Panel panelForm = null!;
+        private Label lblHeading = null!;
+        private Label lblSubHeading = null!;
+        private Label lblUser = null!;
+        private TextBox txtUser = null!;
+        private Label lblPass = null!;
+        private TextBox txtPass = null!;
+        private CheckBox chkShowPassword = null!;
+        private Label lblError = null!;
+        private Button btgLogin = null!;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,70 +29,190 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            contextMenuStrip1 = new ContextMenuStrip(components);
+            panelBrand = new Panel();
+            lblBrandIcon = new Label();
+            lblBrandTitle = new Label();
+            lblBrandSubtitle = new Label();
+            lblBrandFooter = new Label();
+            panelForm = new Panel();
+            lblHeading = new Label();
+            lblSubHeading = new Label();
+            lblUser = new Label();
             txtUser = new TextBox();
+            lblPass = new Label();
             txtPass = new TextBox();
+            chkShowPassword = new CheckBox();
+            lblError = new Label();
             btgLogin = new Button();
+
+            panelBrand.SuspendLayout();
+            panelForm.SuspendLayout();
             SuspendLayout();
-            // 
-            // contextMenuStrip1
-            // 
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(61, 4);
-            // 
-            // txtUser
-            // 
-            txtUser.Location = new Point(220, 63);
+
+            // panelBrand (Left 330px)
+            panelBrand.BackColor = Color.FromArgb(24, 30, 48);
+            panelBrand.Controls.Add(lblBrandFooter);
+            panelBrand.Controls.Add(lblBrandSubtitle);
+            panelBrand.Controls.Add(lblBrandTitle);
+            panelBrand.Controls.Add(lblBrandIcon);
+            panelBrand.Dock = DockStyle.Left;
+            panelBrand.Location = new Point(0, 0);
+            panelBrand.Name = "panelBrand";
+            panelBrand.Size = new Size(330, 421);
+            panelBrand.TabIndex = 0;
+
+            lblBrandIcon.AutoSize = false;
+            lblBrandIcon.Font = new Font("Segoe UI", 40F);
+            lblBrandIcon.ForeColor = Color.White;
+            lblBrandIcon.Location = new Point(20, 90);
+            lblBrandIcon.Name = "lblBrandIcon";
+            lblBrandIcon.Size = new Size(290, 75);
+            lblBrandIcon.Text = "🍬";
+            lblBrandIcon.TextAlign = ContentAlignment.MiddleCenter;
+
+            lblBrandTitle.AutoSize = false;
+            lblBrandTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblBrandTitle.ForeColor = Color.White;
+            lblBrandTitle.Location = new Point(20, 175);
+            lblBrandTitle.Name = "lblBrandTitle";
+            lblBrandTitle.Size = new Size(290, 38);
+            lblBrandTitle.Text = "SWEET LAND POS";
+            lblBrandTitle.TextAlign = ContentAlignment.MiddleCenter;
+
+            lblBrandSubtitle.AutoSize = false;
+            lblBrandSubtitle.Font = new Font("Segoe UI", 10.5F);
+            lblBrandSubtitle.ForeColor = Color.FromArgb(180, 195, 220);
+            lblBrandSubtitle.Location = new Point(25, 218);
+            lblBrandSubtitle.Name = "lblBrandSubtitle";
+            lblBrandSubtitle.Size = new Size(280, 48);
+            lblBrandSubtitle.Text = "Hệ thống Quản lý Bán lẻ\n& Kho hàng Siêu thị Mini";
+            lblBrandSubtitle.TextAlign = ContentAlignment.TopCenter;
+
+            lblBrandFooter.AutoSize = false;
+            lblBrandFooter.Dock = DockStyle.Bottom;
+            lblBrandFooter.Font = new Font("Segoe UI", 8.5F);
+            lblBrandFooter.ForeColor = Color.FromArgb(130, 145, 170);
+            lblBrandFooter.Height = 36;
+            lblBrandFooter.Name = "lblBrandFooter";
+            lblBrandFooter.Text = "Sweet Land • .NET 9.0 • MySQL EF Core";
+            lblBrandFooter.TextAlign = ContentAlignment.MiddleCenter;
+
+            // panelForm (Right)
+            panelForm.BackColor = Color.White;
+            panelForm.Controls.Add(btgLogin);
+            panelForm.Controls.Add(lblError);
+            panelForm.Controls.Add(chkShowPassword);
+            panelForm.Controls.Add(txtPass);
+            panelForm.Controls.Add(lblPass);
+            panelForm.Controls.Add(txtUser);
+            panelForm.Controls.Add(lblUser);
+            panelForm.Controls.Add(lblSubHeading);
+            panelForm.Controls.Add(lblHeading);
+            panelForm.Dock = DockStyle.Fill;
+            panelForm.Location = new Point(330, 0);
+            panelForm.Name = "panelForm";
+            panelForm.Size = new Size(474, 421);
+            panelForm.TabIndex = 1;
+
+            lblHeading.AutoSize = true;
+            lblHeading.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblHeading.ForeColor = Color.FromArgb(24, 30, 48);
+            lblHeading.Location = new Point(48, 42);
+            lblHeading.Name = "lblHeading";
+            lblHeading.Text = "ĐĂNG NHẬP";
+
+            lblSubHeading.AutoSize = true;
+            lblSubHeading.Font = new Font("Segoe UI", 9.5F);
+            lblSubHeading.ForeColor = Color.FromArgb(107, 114, 128);
+            lblSubHeading.Location = new Point(50, 78);
+            lblSubHeading.Name = "lblSubHeading";
+            lblSubHeading.Text = "Vui lòng nhập tài khoản nhân viên để làm việc";
+
+            lblUser.AutoSize = true;
+            lblUser.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblUser.ForeColor = Color.FromArgb(55, 65, 81);
+            lblUser.Location = new Point(50, 122);
+            lblUser.Name = "lblUser";
+            lblUser.Text = "Tên đăng nhập";
+
+            txtUser.Font = new Font("Segoe UI", 11F);
+            txtUser.Location = new Point(50, 145);
             txtUser.Name = "txtUser";
-            txtUser.Size = new Size(245, 23);
+            txtUser.PlaceholderText = "Ví dụ: admin, cashier01, warehouse01";
+            txtUser.Size = new Size(374, 27);
             txtUser.TabIndex = 1;
-            // 
-            // txtPass
-            // 
-            txtPass.Location = new Point(220, 133);
+            txtUser.TextChanged += Input_TextChanged;
+
+            lblPass.AutoSize = true;
+            lblPass.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblPass.ForeColor = Color.FromArgb(55, 65, 81);
+            lblPass.Location = new Point(50, 190);
+            lblPass.Name = "lblPass";
+            lblPass.Text = "Mật khẩu";
+
+            txtPass.Font = new Font("Segoe UI", 11F);
+            txtPass.Location = new Point(50, 213);
             txtPass.Name = "txtPass";
-            txtPass.Size = new Size(245, 23);
+            txtPass.PlaceholderText = "Nhập mật khẩu...";
+            txtPass.Size = new Size(374, 27);
             txtPass.TabIndex = 2;
             txtPass.UseSystemPasswordChar = true;
-            // 
-            // btgLogin
-            // 
-            btgLogin.Location = new Point(266, 181);
+            txtPass.TextChanged += Input_TextChanged;
+
+            chkShowPassword.AutoSize = true;
+            chkShowPassword.Cursor = Cursors.Hand;
+            chkShowPassword.Font = new Font("Segoe UI", 9F);
+            chkShowPassword.ForeColor = Color.FromArgb(75, 85, 99);
+            chkShowPassword.Location = new Point(50, 250);
+            chkShowPassword.Name = "chkShowPassword";
+            chkShowPassword.Size = new Size(106, 19);
+            chkShowPassword.TabIndex = 3;
+            chkShowPassword.Text = "Hiện mật khẩu";
+            chkShowPassword.UseVisualStyleBackColor = true;
+            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+
+            lblError.AutoSize = false;
+            lblError.Font = new Font("Segoe UI", 9F);
+            lblError.ForeColor = Color.FromArgb(220, 38, 38);
+            lblError.Location = new Point(50, 278);
+            lblError.Name = "lblError";
+            lblError.Size = new Size(374, 34);
+            lblError.Text = string.Empty;
+            lblError.Visible = false;
+
+            btgLogin.BackColor = Color.FromArgb(41, 100, 180);
+            btgLogin.Cursor = Cursors.Hand;
+            btgLogin.FlatAppearance.BorderSize = 0;
+            btgLogin.FlatStyle = FlatStyle.Flat;
+            btgLogin.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btgLogin.ForeColor = Color.White;
+            btgLogin.Location = new Point(50, 322);
             btgLogin.Name = "btgLogin";
-            btgLogin.Size = new Size(163, 38);
-            btgLogin.TabIndex = 3;
-            btgLogin.Text = "Đăng nhập hệ thống";
+            btgLogin.Size = new Size(374, 42);
+            btgLogin.TabIndex = 4;
+            btgLogin.Text = "ĐĂNG NHẬP HỆ THỐNG";
             btgLogin.UseVisualStyleBackColor = false;
             btgLogin.Click += btnLogin_Click;
-            // 
+
             // FormLogin
-            // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(686, 284);
-            Controls.Add(btgLogin);
-            Controls.Add(txtPass);
-            Controls.Add(txtUser);
+            ClientSize = new Size(804, 421);
+            Controls.Add(panelForm);
+            Controls.Add(panelBrand);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "FormLogin";
-            Text = "FormLogin";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Đăng nhập - Sweet Land POS";
+            Load += FormLogin_Load;
+
+            panelBrand.ResumeLayout(false);
+            panelForm.ResumeLayout(false);
+            panelForm.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
-
-        #endregion
-
-        private ContextMenuStrip contextMenuStrip1;
-        private TextBox txtUser;
-        private TextBox txtPass;
-        private Button btgLogin;
     }
 }

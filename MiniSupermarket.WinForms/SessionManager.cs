@@ -7,7 +7,18 @@ namespace MiniSupermarket.WinForms
     public static class SessionManager
     {
         public static string JwtToken { get; set; } = string.Empty;
+        public static string CurrentUsername { get; set; } = string.Empty;
+        public static string CurrentFullName { get; set; } = string.Empty;
         public static string CurrentRole { get; set; } = string.Empty;
+
+        public static void Clear()
+        {
+            JwtToken = string.Empty;
+            CurrentUsername = string.Empty;
+            CurrentFullName = string.Empty;
+            CurrentRole = string.Empty;
+            ApiClientService.ClearToken();
+        }
     }
 
     public static class ApiClientService
@@ -16,6 +27,21 @@ namespace MiniSupermarket.WinForms
         {
             BaseAddress = new Uri("https://localhost:7122/api/")
         };
+
+        public static HttpClient Client => _client;
+
+        public static void SetToken(string token)
+        {
+            _client.DefaultRequestHeaders.Authorization =
+                string.IsNullOrWhiteSpace(token)
+                    ? null
+                    : new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        public static void ClearToken()
+        {
+            _client.DefaultRequestHeaders.Authorization = null;
+        }
 
         public static async Task<bool> LoginAsync(string username, string password)
         {
@@ -26,7 +52,12 @@ namespace MiniSupermarket.WinForms
                 var jsonString = await response.Content.ReadAsStringAsync();
                 using var doc = JsonDocument.Parse(jsonString);
                 SessionManager.JwtToken = doc.RootElement.GetProperty("token").GetString() ?? string.Empty;
+                SessionManager.CurrentUsername = doc.RootElement.GetProperty("username").GetString() ?? username;
+                SessionManager.CurrentFullName = doc.RootElement.TryGetProperty("fullName", out var fn)
+                    ? (fn.GetString() ?? string.Empty)
+                    : string.Empty;
                 SessionManager.CurrentRole = doc.RootElement.GetProperty("role").GetString() ?? string.Empty;
+                SetToken(SessionManager.JwtToken);
                 return true;
             }
             return false;
@@ -34,7 +65,7 @@ namespace MiniSupermarket.WinForms
 
         public static async Task<string> GetDataWithTokenAsync(string endpoint)
         {
-            _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+            SetToken(SessionManager.JwtToken);
             var response = await _client.GetAsync(endpoint);
             if (response.IsSuccessStatusCode)
             {

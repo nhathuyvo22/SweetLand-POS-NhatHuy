@@ -76,7 +76,7 @@ namespace MiniSupermarket.API.Controllers
         // 4. CREATE: Thêm danh mục mới
         // POST /api/categories
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Create([FromBody] Category newCategory)
         {
             if (!ModelState.IsValid)
@@ -100,7 +100,7 @@ namespace MiniSupermarket.API.Controllers
         // 5. UPDATE: Cập nhật danh mục
         // PUT /api/categories/{id}
         [HttpPut("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Update(
             int id,
             [FromBody] Category updatedCategory)
@@ -131,7 +131,7 @@ namespace MiniSupermarket.API.Controllers
         // 6. DELETE: Xóa danh mục
         // DELETE /api/categories/{id}
         [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Delete(int id)
         {
             var existing = await _context.Categories.FindAsync(id);
